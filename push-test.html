@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Push 测试 · hg</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0b57d0; }
+        .btn { padding: 12px 24px; border-radius: 8px; border: none; background: #0b57d0; color: white; font-size: 15px; font-weight: 600; cursor: pointer; margin: 8px 0; }
+        .btn:hover { background: #0847a8; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .status { padding: 12px; border-radius: 8px; margin: 12px 0; font-size: 14px; }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin: 8px 0; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>🔔 Web Push 测试</h1>
+    
+    <div id="status" class="status info">检查中...</div>
+    
+    <button class="btn" id="subscribeBtn" onclick="subscribe()">订阅推送</button>
+    <button class="btn" id="testBtn" onclick="testPush()" disabled>发送测试推送</button>
+    
+    <div style="margin-top:20px;">
+        <h3>发送通知给指定用户</h3>
+        <input type="text" id="targetUser" placeholder="用户 ID (UUID)">
+        <input type="text" id="notifTitle" placeholder="通知标题" value="测试通知">
+        <input type="text" id="notifBody" placeholder="通知内容" value="这是一条测试推送">
+        <button class="btn" onclick="sendNotification()">发送</button>
+    </div>
+
+    <script>
+        const VAPID_PUBLIC_KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHIqBIVRSrmBXfuFyTWSLLvDt_vxoFJUbxxO-IB42qjliDsVgm27gmortIpAySeSQjg3hgibj75juBcH0mPb19Q';
+        
+        function setStatus(msg, type) {
+            const el = document.getElementById('status');
+            el.textContent = msg;
+            el.className = 'status ' + type;
+        }
+        
+        function urlBase64ToUint8Array(base64String) {
+            const padding = '='.repeat((4 - base64String.length % 4) % 4);
+            const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
+            const rawData = atob(base64);
+            return Uint8Array.from([...rawData].map(c => c.charCodeAt(0)));
+        }
+        
+        function arrayBufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+        
+        async function subscribe() {
+            if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+                setStatus('浏览器不支持 Web Push', 'error');
+                return;
+            }
+            
+            try {
+                setStatus('正在注册 Service Worker...', 'info');
+                const reg = await navigator.serviceWorker.register('/sw.js');
+                await navigator.serviceWorker.ready;
+                
+                setStatus('正在订阅推送...', 'info');
+                const sub = await reg.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+                });
+                
+                setStatus('订阅成功！Endpoint: ' + sub.endpoint.substring(0, 50) + '...', 'success');
+                document.getElementById('testBtn').disabled = false;
+                
+                // 保存到 localStorage
+                localStorage.setItem('push_subscription', JSON.stringify({
+                    endpoint: sub.endpoint,
+                    p256dh: arrayBufferToBase64(sub.getKey('p256dh')),
+                    auth: arrayBufferToBase64(sub.getKey('auth'))
+                }));
+                
+            } catch(e) {
+                setStatus('订阅失败: ' + e.message, 'error');
+                console.error(e);
+            }
+        }
+        
+        async function testPush() {
+            const sub = JSON.parse(localStorage.getItem('push_subscription') || '{}');
+            if (!sub.endpoint) {
+                setStatus('请先订阅推送', 'error');
+                return;
+            }
+            
+            setStatus('发送测试推送中...', 'info');
+            
+            // 这里需要后端 API 来发送推送
+            // 由于没有后端，我们用浏览器通知 API 模拟
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        new Notification('hg 测试通知', {
+                            body: '这是一条测试推送通知',
+                            icon: '/icons/icon-192x192.png'
+                        });
+                        setStatus('测试通知已发送！', 'success');
+                    } else {
+                        setStatus('通知权限被拒绝', 'error');
+                    }
+                });
+            }
+        }
+        
+        async function sendNotification() {
+            const userId = document.getElementById('targetUser').value.trim();
+            const title = document.getElementById('notifTitle').value.trim();
+            const body = document.getElementById('notifBody').value.trim();
+            
+            if (!userId) {
+                setStatus('请输入用户 ID', 'error');
+                return;
+            }
+            
+            setStatus('发送中...', 'info');
+            
+            // 这里需要后端 API
+            // 由于没有后端，我们模拟
+            setStatus('需要后端 API 支持。当前仅支持本地测试。', 'info');
+        }
+        
+        // 检查支持
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+            setStatus('当前浏览器不支持 Web Push', 'error');
+        } else {
+            setStatus('浏览器支持 Web Push，点击订阅按钮开始', 'info');
+        }
+    </script>
+</body>
+</html>
