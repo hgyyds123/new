@@ -270,6 +270,14 @@
 
             loadContent();
             startNotifPolling();
+
+            // Service Worker 更新监听：收到更新通知自动刷新页面
+            navigator.serviceWorker.addEventListener('message', (event) => {
+                if (event.data && event.data.type === 'SW_UPDATE') {
+                    console.log('[SW] New version detected:', event.data.version);
+                    window.location.reload();
+                }
+            });
         });
 
         function showHub() { window.location.href = "/"; }
@@ -742,7 +750,7 @@
                 const ext = (file.name.split('.').pop() || '').toLowerCase();
                 const path = `file-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
                 try {
-                    const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/files/${path}`, {
+                    const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/community/${path}`, {
                         method: "POST",
                         headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": file.type || "application/octet-stream" },
                         body: file
@@ -1061,4 +1069,5 @@
     </script>
 </body>
 </html>
+
 
