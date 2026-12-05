@@ -5,16 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>社区 · hg</title>
     
-    <link rel="preload" href="/material-symbols.woff2" as="font" type="font/woff2" crossorigin>
-    <style>@font-face { font-family: 'Material Symbols Outlined'; font-style: normal; font-weight: 400; font-display: block; src: url('/material-symbols.woff2') format('woff2'); }</style>
+    <link rel="preload" href="/assets/fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossorigin>
+    <style>@font-face { font-family: 'Material Symbols Outlined'; font-style: normal; font-weight: 400; font-display: block; src: url('/assets/fonts/material-symbols-subset.woff2') format('woff2'); }</style>
     <style>.material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }</style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
 
     <style>
         :root {
@@ -48,11 +42,6 @@
         .sidebar-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 9999px; font-size: 14px; font-weight: 500; color: var(--text-sub); cursor: pointer; margin-bottom: 8px; }
         .sidebar-item:hover { background: var(--surface-variant); }
         .sidebar-item.active { background: var(--primary-container); color: var(--on-primary-container); }
-        .sidebar-section { font-size: 12px; color: var(--text-sub); margin-top: 20px; }
-        .sidebar-title { font-weight: 600; margin-bottom: 8px; font-size: 13px; }
-        .recommend-item { padding: 6px 0; border-bottom: 1px solid var(--outline-variant); cursor: pointer; }
-        .recommend-item:last-child { border-bottom: none; }
-        .recommend-item:hover { background: var(--surface-variant); border-radius: 6px; padding-left: 4px; }
 
         .main-content { flex: 1; padding: 32px; display: flex; flex-direction: column; align-items: center; }
         .post-list { width: 100%; max-width: 700px; display: flex; flex-direction: column; gap: 16px; }
@@ -187,11 +176,8 @@
             <div class="sidebar-item" id="tab-chat" onclick="showList('闲聊')"><span class="material-symbols-outlined">chat</span> #闲聊</div>
             <div class="sidebar-item" id="tab-help" onclick="showList('求助')"><span class="material-symbols-outlined">help</span> #求助</div>
             <div class="sidebar-item" id="tab-share" onclick="showList('分享')"><span class="material-symbols-outlined">lightbulb</span> #分享</div>
-            <div class="sidebar-section" style="margin-top:24px;">
-                <div class="sidebar-title">为你推荐</div>
-                <div id="recommendList" style="font-size:13px;color:var(--text-sub);">加载中...</div>
-            </div>
         </aside>
+
         <main class="main-content">
             <div class="search-box">
                 <span class="material-symbols-outlined">search</span>
@@ -267,8 +253,6 @@
                 } catch(e) {}
             }
 
-            startOnlinePresence();
-
             // 蓝V：拉取所有管理员 ID（无论是否登录都拉，游客也能看到认证标）
             try {
                 const aRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?is_admin=eq.true&select=id`, {
@@ -280,7 +264,6 @@
 
             loadContent();
             startNotifPolling();
-            loadRecommendations();
         });
 
         function showHub() { window.location.href = "/"; }
@@ -449,7 +432,7 @@
                     <div class="post-main">
                         <div class="post-meta">${data.is_pinned ? '<span class="pin-tag">[置顶]</span>' : ''}<span>${nameHtml(data.author_id, data.author_name)}</span><span>· ${timeAgo(data.created_at)}</span><span style="margin-left:12px;"><span class="meta-ic material-symbols-outlined">chat_bubble</span>${comments.length}</span><span style="color:var(--error); margin-left:auto;">${likes.length} 赞</span></div>
                         <div class="post-title">${escapeHtml(data.title)}</div>
-                        <div class="post-preview">${renderRichText(data.content)}</div>
+                        <div class="post-preview">${escapeHtml(data.content)}</div>
                         ${data.image_url ? `<img class="post-img" src="${escapeHtml(data.image_url)}" loading="lazy" alt="">` : ''}
                     </div>
                 `;
@@ -491,7 +474,7 @@
                     return `
                         <div class="comment-item">
                             <div class="comment-meta">${nameHtml(c.user_id, c.username)}<span class="comment-time">${timeAgo(c.created_at)}</span><span class="comment-like" data-likes='${JSON.stringify(lk)}' onclick="likeComment(event, '${c.id}')"><span class="material-symbols-outlined like-ic">thumb_up</span><span class="like-count">${lk.length}</span></span><span class="comment-like" onclick="setReplyTarget(event, '${data.id}', '${rootId}', '${jsStr(c.username)}', '${jsStr(c.user_id || '')}')">回复</span></div>
-                            <div class="comment-text">${renderRichText(c.content)}</div>
+                            <div class="comment-text">${escapeHtml(c.content)}</div>
                         </div>
                     `;
                 };
@@ -914,113 +897,6 @@
             if (tag) { tag.textContent = ""; tag.style.display = "none"; }
         };
 
-        // 在线状态：心跳更新 last_seen/is_online，页面关闭标记离线
-        let onlineTimer = null;
-        async function updateOnlineStatus() {
-            if (!currentUser) return;
-            try {
-                await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${currentUser.id}`, {
-                    method: 'PATCH',
-                    headers: {
-                        "apikey": SUPABASE_KEY,
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-                        "Content-Type": "application/json",
-                        "Prefer": "return=minimal"
-                    },
-                    body: JSON.stringify({ is_online: true, last_seen: new Date().toISOString() })
-                });
-            } catch (e) {}
-        }
-        function startOnlinePresence() {
-            if (!currentUser || onlineTimer) return;
-            updateOnlineStatus();
-            onlineTimer = setInterval(updateOnlineStatus, 30000);
-            window.addEventListener('beforeunload', () => {
-                try {
-                    navigator.sendBeacon(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${currentUser.id}`, JSON.stringify({ is_online: false, last_seen: new Date().toISOString() }));
-                } catch (e) {}
-            });
-        }
-
-        // 推荐算法：基于 user_interactions 表，推荐用户感兴趣的帖子
-        // 权重：view=1, like=3, comment=5, share=8, bookmark=10
-        const INTERACTION_WEIGHTS = { view: 1, like: 3, comment: 5, share: 8, bookmark: 10 };
-        let recommendLoaded = false;
-        async function loadRecommendations() {
-            if (recommendLoaded) return;
-            recommendLoaded = true;
-            const el = document.getElementById('recommendList');
-            if (!el) return;
-            
-            try {
-                const userId = localStorage.getItem('hg_user_id');
-                
-                // 获取用户的历史互动，计算感兴趣的分类/作者
-                let userInterests = {};
-                if (userId) {
-                    const intRes = await fetch(`${SUPABASE_URL}/rest/v1/user_interactions?user_id=eq.${userId}&order=created_at.desc&limit=50`, {
-                        headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                    });
-                    const interactions = await intRes.json();
-                    if (Array.isArray(interactions)) {
-                        for (const it of interactions) {
-                            const w = INTERACTION_WEIGHTS[it.interaction] || 1;
-                            // 这里简化：按目标 ID 累积权重，后续可扩展为分类/标签推荐
-                            userInterests[it.target_id] = (userInterests[it.target_id] || 0) + w;
-                        }
-                    }
-                }
-                
-                // 获取所有帖子，按互动热度 + 用户兴趣排序
-                const postsRes = await fetch(`${SUPABASE_URL}/rest/v1/posts?order=created_at.desc&limit=100`, {
-                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                });
-                const posts = await postsRes.json();
-                
-                if (!Array.isArray(posts) || posts.length === 0) {
-                    el.innerHTML = '<div style="font-size:12px;color:var(--text-sub);">暂无推荐</div>';
-                    return;
-                }
-                
-                // 获取所有帖子的点赞数
-                const votesRes = await fetch(`${SUPABASE_URL}/rest/v1/votes?select=target_id`, {
-                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                });
-                const votes = await votesRes.json();
-                const voteCount = {};
-                if (Array.isArray(votes)) {
-                    for (const v of votes) {
-                        voteCount[v.target_id] = (voteCount[v.target_id] || 0) + 1;
-                    }
-                }
-                
-                // 计算推荐分数：热度（点赞数）+ 时间衰减 + 用户兴趣
-                const now = Date.now();
-                const scored = posts.map(p => {
-                    const likes = voteCount[p.id] || 0;
-                    const ageHours = (now - new Date(p.created_at).getTime()) / (1000 * 3600);
-                    const timeDecay = Math.max(0, 1 - ageHours / 168); // 7 天衰减
-                    const interestScore = userInterests[p.id] || 0;
-                    const score = likes * 3 + timeDecay * 10 + interestScore * 5;
-                    return { ...p, _score: score };
-                });
-                
-                scored.sort((a, b) => b._score - a._score);
-                const top = scored.slice(0, 5);
-                
-                el.innerHTML = top.map(p => `
-                    <div class="recommend-item" onclick="location.href='/community/post/${p.id}'">
-                        <div style="font-size:13px;color:var(--text-main);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title || '无标题')}</div>
-                        <div style="font-size:11px;color:var(--text-sub);margin-top:2px;">${timeAgo(p.created_at)} · ${voteCount[p.id] || 0} 赞</div>
-                    </div>
-                `).join('');
-                
-            } catch (e) {
-                el.innerHTML = '<div style="font-size:12px;color:var(--error);">推荐加载失败</div>';
-                console.warn('[Recommend] failed:', e);
-            }
-        }
-
         // 回复通知：铃铛 + 10 秒轮询（与聊天室轮询思路一致，间隔放宽）
         let notifTimer = null;
         function startNotifPolling() {
@@ -1084,101 +960,6 @@
         function escapeHtml(str) {
             return String(str).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
         }
-
-        // 判断是否为 HTML 文件
-        function isHtmlFile(filename) {
-            if (!filename) return false;
-            const ext = filename.toLowerCase().split('.').pop();
-            return ['html', 'htm', 'svg', 'mhtml', 'mht', 'xhtml'].includes(ext);
-        }
-
-        // Markdown + LaTeX + 代码高亮渲染
-        marked.setOptions({
-            breaks: true,
-            gfm: true,
-            highlight: function(code, lang) {
-                if (lang && hljs.getLanguage(lang)) {
-                    return hljs.highlight(code, { language: lang }).value;
-                }
-                return hljs.highlightAuto(code).value;
-            }
-        });
-        function renderRichText(text) {
-            if (!text) return '';
-            const html = marked.parse(text);
-            const div = document.createElement('div');
-            div.innerHTML = html;
-            renderMathInElement(div, {
-                delimiters: [
-                    {left: '$$', right: '$$', display: true},
-                    {left: '$', right: '$', display: false},
-                    {left: '\\(', right: '\\)', display: false},
-                    {left: '\\[', right: '\\]', display: true}
-                ],
-                throwOnError: false
-            });
-            return div.innerHTML;
-        }
-
-        // Web Push 订阅（Cloudflare Worker）
-        const PUSH_WORKER_URL = 'https://green-rice-f1dc.hgchat.workers.dev';
-        
-        async function subscribePush() {
-            if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
-            
-            try {
-                // 从 Worker 获取 VAPID 公钥
-                const resp = await fetch(`${PUSH_WORKER_URL}/vapid-public-key`);
-                const { publicKey } = await resp.json();
-                
-                const reg = await navigator.serviceWorker.register('/sw.js');
-                await navigator.serviceWorker.ready;
-                
-                const sub = await reg.pushManager.subscribe({
-                    userVisibleOnly: true,
-                    applicationServerKey: urlBase64ToUint8Array(publicKey)
-                });
-                
-                // 保存订阅到 Cloudflare Worker
-                const userId = localStorage.getItem('hg_user_id');
-                if (userId) {
-                    await fetch(`${PUSH_WORKER_URL}/subscribe`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            user_id: userId,
-                            endpoint: sub.endpoint,
-                            keys: {
-                                p256dh: arrayBufferToBase64(sub.getKey('p256dh')),
-                                auth: arrayBufferToBase64(sub.getKey('auth'))
-                            }
-                        })
-                    });
-                }
-                console.log('[Push] Subscribed via Cloudflare Worker');
-            } catch(e) {
-                console.warn('[Push] Subscribe failed:', e);
-            }
-        }
-        
-        function urlBase64ToUint8Array(base64String) {
-            const padding = '='.repeat((4 - base64String.length % 4) % 4);
-            const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
-            const rawData = atob(base64);
-            return Uint8Array.from([...rawData].map(c => c.charCodeAt(0)));
-        }
-        
-        function arrayBufferToBase64(buffer) {
-            const bytes = new Uint8Array(buffer);
-            let binary = '';
-            for (let i = 0; i < bytes.byteLength; i++) {
-                binary += String.fromCharCode(bytes[i]);
-            }
-            return btoa(binary);
-        }
-        
-        // 页面加载后订阅推送
-        if (currentUser) subscribePush();
     </script>
 </body>
 </html>
