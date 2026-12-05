@@ -104,7 +104,10 @@
         .notif-item { padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
         .notif-item:hover { background: var(--surface-variant); }
         .notif-empty { text-align: center; color: var(--text-sub); padding: 24px 0; font-size: 13px; }
-        .post-img { max-width: 100%; border-radius: 12px; margin-top: 8px; display: block; }
+        .post-img { max-width: 100%; border-radius: 12px; margin-top: 8px; display: block; object-fit: cover; background: var(--surface-variant); }
+        .post-img-loading { max-width: 100%; border-radius: 12px; margin-top: 8px; display: block; background: linear-gradient(90deg, var(--surface-variant) 25%, var(--surface) 50%, var(--surface-variant) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .post-img-error { max-width: 100%; border-radius: 12px; margin-top: 8px; display: flex; align-items: center; justify-content: center; height: 200px; color: var(--text-sub); font-size: 13px; }
         .comment-item { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed var(--outline-variant); }
         .comment-item:last-child { border-bottom: none; margin-bottom: 0; }
         .comment-meta { font-size: 12px; color: var(--primary); font-weight: 500; }
@@ -447,7 +450,7 @@
                         <div class="post-meta">${data.is_pinned ? '<span class="pin-tag">[置顶]</span>' : ''}<span>${nameHtml(data.author_id, data.author_name)}</span><span>· ${timeAgo(data.created_at)}</span><span style="margin-left:12px;"><span class="meta-ic material-symbols-outlined">chat_bubble</span>${comments.length}</span><span style="color:var(--error); margin-left:auto;">${likes.length} 赞</span></div>
                         <div class="post-title">${escapeHtml(data.title)}</div>
                         <div class="post-preview">${renderRichText(data.content)}</div>
-                        ${data.image_url ? `<img class="post-img" src="${escapeHtml(data.image_url)}" loading="lazy" alt="">` : ''}
+                        ${data.image_url ? `<img class="post-img" src="${escapeHtml(data.image_url)}" loading="eager" alt="">` : ''}
                         ${data.file_url ? `<div class="post-file" style="margin-top:8px;padding:8px 12px;background:var(--surface-variant);border-radius:8px;display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined" style="font-size:20px;">insert_drive_file</span><a href="${escapeHtml(data.file_url)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(data.file_name || '附件')}</a></div>` : ''}
                     </div>
                 `;
