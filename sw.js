@@ -1,4 +1,6 @@
-// Service Worker for Web Push
+// D:\hgproject\new\sw.js
+// 修复版本 - 忽略 Cloudflare Analytics 等第三方请求
+
 self.addEventListener('install', function(event) {
     console.log('[SW] Installed');
     self.skipWaiting();
@@ -7,6 +9,32 @@ self.addEventListener('install', function(event) {
 self.addEventListener('activate', function(event) {
     console.log('[SW] Activated');
     event.waitUntil(clients.claim());
+});
+
+self.addEventListener('fetch', function(event) {
+    const url = new URL(event.request.url);
+    
+    // 忽略 Cloudflare Analytics 等第三方分析请求，直接放行
+    if (url.hostname === 'static.cloudflareinsights.com' ||
+        url.hostname === 'cloudflareinsights.com' ||
+        url.pathname.includes('/cdn-cgi/rum/') ||
+        url.pathname.includes('/beacon.min.js')) {
+        return; // 不拦截，让浏览器直接处理
+    }
+    
+    // 忽略非 GET 请求
+    if (event.request.method !== 'GET') {
+        return;
+    }
+    
+    // 静态资源缓存策略（可选）
+    event.respondWith(
+        caches.match(event.request).then(function(response) {
+            return response || fetch(event.request);
+        }).catch(function() {
+            return fetch(event.request);
+        })
+    );
 });
 
 self.addEventListener('push', function(event) {
