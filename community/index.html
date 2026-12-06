@@ -346,8 +346,8 @@
             list.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-sub);">加载中...</div>';
 
             try {
-                let postUrl = `${SUPABASE_URL}/rest/v1/posts?order=created_at.desc&select=*,profiles!author_id(avatar_url)`;
-                let voteUrl = `${SUPABASE_URL}/rest/v1/votes?order=created_at.desc&select=*,profiles!user_id(avatar_url)`;
+                let postUrl = `${SUPABASE_URL}/rest/v1/posts?order=created_at.desc`;
+                let voteUrl = `${SUPABASE_URL}/rest/v1/votes?order=created_at.desc`;
                 
                 if (currentCategory !== "全部") {
                     postUrl += `&category=eq.${encodeURIComponent(currentCategory)}`;
@@ -357,7 +357,7 @@
                 const [postsRes, votesRes, commentsRes] = await Promise.all([
                     fetch(postUrl, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } }),
                     fetch(voteUrl, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } }),
-                    fetch(`${SUPABASE_URL}/rest/v1/comments?order=created_at.asc&select=*,profiles!user_id(avatar_url)`, {
+                    fetch(`${SUPABASE_URL}/rest/v1/comments?order=created_at.asc`, {
                         headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
                     })
                 ]);
