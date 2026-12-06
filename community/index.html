@@ -845,9 +845,11 @@
 
         // 蓝V认证标：管理员名字后面的小蓝V（hg官方）
         const V_SVG = `<svg class="v-badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d9bf0" d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.05 3.87l-3.24-3.24 1.41-1.41 1.83 1.83 4.24-4.24 1.41 1.41-5.65 5.65z"/></svg>`;
-        function nameHtml(id, fallback) {
+        function nameHtml(id, fallback, avatarUrl) {
             const n = escapeHtml(fallback || '匿名');
-            return adminIds.has(id) ? `${n} ${V_SVG}` : n;
+            const avatar = avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" class="avatar-sm" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;">` : '<span class="avatar-placeholder-sm" style="width:28px;height:28px;border-radius:50%;background:var(--surface-variant);display:inline-flex;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle;"><span class="material-symbols-outlined" style="font-size:16px;">person</span></span>';
+            const link = `<a href="/user/?id=${id}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit;">${avatar}<span>${n}</span></a>`;
+            return adminIds.has(id) ? `${link} ${V_SVG}` : link;
         }
 
         // 相对时间：刚刚 / N 分钟前 / 昨天 / N 天前
