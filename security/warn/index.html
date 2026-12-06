@@ -333,9 +333,13 @@
         // 显示目标地址
         document.getElementById('targetUrl').textContent = targetUrl;
         
-        // 取消按钮 - 返回上一页
+        // 取消按钮 - 返回上一页或关闭窗口
         document.getElementById('cancelBtn').addEventListener('click', () => {
-            window.history.back();
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.close();
+            }
         });
         
         // 确定按钮 - 在新标签页打开目标URL
