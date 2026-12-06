@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>安全警告 · hg</title>
+    <title>安全提示 · hg</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,14 +42,11 @@
             --md-sys-color-outline: #79747e;
             --md-sys-color-outline-variant: #cac4d0;
             --md-sys-color-shadow: #000000;
-            --md-sys-color-inverse-surface: #313033;
-            --md-sys-color-inverse-on-surface: #f4eff4;
-            --md-sys-color-inverse-primary: #b0d0ff;
+            --md-sys-color-surface-container-high: #e7e0ec;
+            --md-sys-color-surface-container-highest: #e7e0ec;
             --md-sys-elevation-level1: 0px 1px 2px rgba(0,0,0,0.3), 0px 1px 3px 1px rgba(0,0,0,0.15);
             --md-sys-elevation-level2: 0px 1px 2px rgba(0,0,0,0.3), 0px 2px 6px 2px rgba(0,0,0,0.15);
             --md-sys-elevation-level3: 0px 4px 8px 3px rgba(0,0,0,0.4), 0px 1px 3px rgba(0,0,0,0.15);
-            --md-sys-elevation-level4: 0px 6px 10px 4px rgba(0,0,0,0.4), 0px 2px 3px rgba(0,0,0,0.15);
-            --md-sys-elevation-level5: 0px 8px 12px 6px rgba(0,0,0,0.4), 0px 4px 4px rgba(0,0,0,0.15);
         }
         @media (prefers-color-scheme: dark) {
             :root {
@@ -78,9 +75,8 @@
                 --md-sys-color-outline: #938f99;
                 --md-sys-color-outline-variant: #49454f;
                 --md-sys-color-shadow: #000000;
-                --md-sys-color-inverse-surface: #e6e1e5;
-                --md-sys-color-inverse-on-surface: #313033;
-                --md-sys-color-inverse-primary: #1a73e8;
+                --md-sys-color-surface-container-high: #49454f;
+                --md-sys-color-surface-container-highest: #49454f;
             }
         }
         * {
@@ -102,7 +98,7 @@
         .card {
             background-color: var(--md-sys-color-surface-container-high);
             border-radius: 28px;
-            box-shadow: var(--md-sys-elevation-level3);
+            box-shadow: 0px 4px 8px 3px rgba(0,0,0,0.4), 0px 1px 3px rgba(0,0,0,0.15);
             padding: 40px 32px;
             max-width: 520px;
             width: 100%;
@@ -111,11 +107,18 @@
         .icon {
             font-family: 'Material Symbols Outlined';
             font-size: 56px;
-            color: var(--md-sys-color-primary);
             margin-bottom: 24px;
             line-height: 1;
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
         }
+        .icon-danger { color: var(--md-sys-color-error); }
+        .icon-warning { color: #f57c00; }
+        .icon-info { color: var(--md-sys-color-primary); }
+        .icon-code { color: #6f42c1; }
+        .icon-media { color: #009688; }
+        .icon-document { color: #5c6bc0; }
+        .icon-archive { color: #795548; }
+        .icon-default { color: var(--md-sys-color-on-surface-variant); }
         h1 {
             font-size: 24px;
             font-weight: 600;
@@ -174,7 +177,6 @@
             border: 1px solid var(--md-sys-color-outline-variant);
         }
         .btn-cancel:hover {
-            background-color: var(--md-sys-color-surface-container-highest);
             filter: brightness(0.95);
         }
         .btn-confirm {
@@ -190,13 +192,29 @@
             color: var(--md-sys-color-on-surface-variant);
             line-height: 1.5;
         }
+        .file-type-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .type-html { background: #fce4ec; color: #c2185b; }
+        .type-script { background: #f3e5f5; color: #7b1fa2; }
+        .type-executable { background: #fce4ec; color: #c62828; }
+        .type-archive { background: #fff3e0; color: #e65100; }
+        .type-media { background: #e0f2f1; color: #00695c; }
+        .type-document { background: #e8eaf6; color: #283593; }
+        .type-other { background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-on-surface-variant); }
     </style>
 </head>
 <body>
     <div class="card">
-        <span class="icon" aria-hidden="true">warning</span>
-        <h1>安全提示</h1>
-        <p>您即将访问一个 HTML 超文本标记语言文件，我们无法确定该文件是否安全。请在确认安全之后再访问。</p>
+        <span class="icon" id="fileIcon" aria-hidden="true">warning</span>
+        <span class="file-type-badge" id="fileTypeBadge">未知文件</span>
+        <h1 id="warningTitle">安全提示</h1>
+        <p id="warningText">您即将访问一个文件，我们无法确定该文件是否安全。请在确认安全之后再访问。</p>
         
         <div class="url-box">
             <div class="url-label">目标地址</div>
@@ -217,6 +235,100 @@
         // 获取URL参数
         const urlParams = new URLSearchParams(window.location.search);
         const targetUrl = urlParams.get('url') || '';
+        const fileType = urlParams.get('type') || '';
+        
+        // 文件类型配置
+        const fileTypeConfig = {
+            'html': { icon: 'code', badgeClass: 'type-code', badgeText: '代码文件', title: '代码文件风险提示', text: '您即将打开一个代码/脚本文件。恶意脚本可能窃取数据、劫持账号或执行危险操作。请确认来源可信后再打开。', icon: 'code' },
+            'html': { icon: 'code', badgeClass: 'type-code', badgeText: '代码文件', title: '代码文件风险提示', text: '您即将打开一个代码/脚本文件。恶意脚本可能窃取数据、劫持账号或执行危险操作。请确认来源可信后再打开。', icon: 'code' },
+            'htm': { icon: 'code', badgeClass: 'type-code', badgeText: '代码文件', title: '代码文件风险提示', text: '您即将打开一个代码/脚本文件。恶意脚本可能窃取数据、劫持账号或执行危险操作。请确认来源可信后再打开。', icon: 'code' },
+            'js': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 JavaScript 脚本文件。恶意脚本可在浏览器中执行任意代码，可能窃取 Cookie、劫持会话或重定向到钓鱼网站。请务必确认来源可信。', icon: 'code' },
+            'js': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 JavaScript 脚本文件。恶意脚本可在浏览器中执行任意代码，可能窃取 Cookie、劫持会话或重定向到钓鱼网站。请务必确认来源可信。', icon: 'code' },
+            'ts': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 TypeScript 脚本文件。与 JS 类似，恶意代码可在浏览器中执行。请确认来源可信。', icon: 'code' },
+            'py': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 Python 脚本文件。虽然浏览器通常不直接执行 Python，但恶意脚本可能诱导您下载运行。请确认来源可信。', icon: 'code' },
+            'sh': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 Shell 脚本文件。在终端执行恶意脚本可能导致系统被控制、数据泄露或勒索软件感染。请务必确认来源可信。', icon: 'code' },
+            'bat': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 Windows 批处理脚本。恶意批处理文件可执行系统命令、删除文件、修改注册表等。请务必确认来源可信。', icon: 'code' },
+            'ps1': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 PowerShell 脚本。PowerShell 拥有极高系统权限，恶意脚本极其危险。请务必确认来源可信。', icon: 'code' },
+            'exe': { icon: 'memory', badgeClass: 'type-executable', badgeText: '可执行程序', title: '可执行程序高危提示', text: '您即将下载/运行一个可执行程序（.exe/.msi/.app等）。恶意程序可完全控制您的电脑：窃取密码、加密文件勒索、安装后门、挖矿等。仅从官方官网下载，杀毒软件全盘扫描后再运行。', icon: 'memory' },
+            'exe': { icon: 'memory', badgeClass: 'type-executable', badgeText: '可执行程序', title: '可执行程序高危提示', text: '您即将下载/运行一个可执行程序（.exe/.msi/.app等）。恶意程序可完全控制您的电脑：窃取密码、加密文件勒索、安装后门、挖矿等。仅从官方官网下载，杀毒软件全盘扫描后再运行。', icon: 'memory' },
+            'msi': { icon: 'memory', badgeClass: 'type-executable', badgeText: '安装包', title: '安装包高危提示', text: '您即将运行一个 Windows 安装包（.msi）。恶意安装包可安装后门、修改系统设置、植入持久化后门。请确认来源为官方官网，并使用杀毒软件扫描。', icon: 'memory' },
+            'app': { icon: 'memory', badgeClass: 'type-executable', badgeText: '应用程序', title: '应用程序高危提示', text: '您即将运行一个 macOS 应用程序。恶意应用可窃取钥匙串、屏幕录制、键盘记录等。请仅从 Mac App Store 或官方官网下载。', icon: 'memory' },
+            'apk': { icon: 'memory', badgeClass: 'type-executable', badgeText: '安卓安装包', title: 'APK 安装包提示', text: '您即将安装一个 Android 应用（.apk）。恶意 APK 可获取短信、通讯录、定位、录音等权限。请仅从 Google Play 或官方官网下载，安装前查看权限列表。', icon: 'memory' },
+            'zip': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
+            'rar': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
+            '7z': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
+            'tar': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
+            'gz': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
+            'jpg': { icon: 'image', badgeClass: 'type-media', badgeText: '图片', title: '图片文件', text: '您即将查看一张图片。图片文件通常安全，但恶意图片可能利用解码器漏洞（如 WebP/HEIC 解码漏洞）执行代码。请保持浏览器和系统更新。', icon: 'image' },
+            'jpeg': { icon: 'image', badgeClass: 'type-media', badgeText: '图片', title: '图片文件', text: '您即将查看一张图片。图片文件通常安全，但恶意图片可能利用解码器漏洞（如 WebP/HEIC 解码漏洞）执行代码。请保持浏览器和系统更新。', icon: 'image' },
+            'png': { icon: 'image', badgeClass: 'type-media', badgeText: '图片', title: '图片文件', text: '您即将查看一张图片。图片文件通常安全，但恶意图片可能利用解码器漏洞（如 WebP/HEIC 解码漏洞）执行代码。请保持浏览器和系统更新。', icon: 'image' },
+            'gif': { icon: 'image', badgeClass: 'type-media', badgeText: '动图', title: '动图文件', text: '您即将查看一张动图。GIF 通常安全，但畸形 GIF 可能触发解码器漏洞。请保持浏览器更新。', icon: 'image' },
+            'webp': { icon: 'image', badgeClass: 'type-media', badgeText: '图片', title: '图片文件', text: '您即将查看一张 WebP 图片。WebP 曾曝出解码漏洞，请保持浏览器更新至最新版。', icon: 'image' },
+            'svg': { icon: 'code', badgeClass: 'type-code', badgeText: '矢量图', title: 'SVG 矢量图提示', text: '您即将打开一个 SVG 矢量图。SVG 可包含 JavaScript，恶意 SVG 可执行脚本、窃取数据。请确认来源可信。', icon: 'code' },
+            'mp4': { icon: 'movie', badgeClass: 'type-media', badgeText: '视频', title: '视频文件', text: '您即将播放一个视频。视频文件通常安全，但畸形视频可能利用解码器漏洞。请保持浏览器和播放器更新。', icon: 'movie' },
+            'mp3': { icon: 'music_note', badgeClass: 'type-media', badgeText: '音频', title: '音频文件', text: '您即将播放一段音频。音频文件通常安全。', icon: 'music_note' },
+            'wav': { icon: 'music_note', badgeClass: 'type-media', badgeText: '音频', title: '音频文件', text: '您即将播放一段音频。音频文件通常安全。', icon: 'music_note' },
+            'pdf': { icon: 'picture_as_pdf', badgeClass: 'type-document', badgeText: 'PDF文档', title: 'PDF 文档提示', text: '您即将打开一个 PDF 文档。恶意 PDF 可能包含 JavaScript、嵌入恶意链接或利用阅读器漏洞。建议使用浏览器内置阅读器而非 Adobe Reader 打开。', icon: 'picture_as_pdf' },
+            'doc': { icon: 'description', badgeClass: 'type-document', badgeText: 'Word文档', title: 'Office 文档提示', text: '您即将打开一个 Word 文档。恶意宏病毒曾大规模传播。请勿启用宏，使用在线预览或只读模式打开。', icon: 'description' },
+            'docx': { icon: 'description', badgeClass: 'type-document', badgeText: 'Word文档', title: 'Office 文档提示', text: '您即将打开一个 Word 文档。恶意宏病毒曾大规模传播。请勿启用宏，使用在线预览或只读模式打开。', icon: 'description' },
+            'xls': { icon: 'table_chart', badgeClass: 'type-document', badgeText: 'Excel表格', title: 'Office 文档提示', text: '您即将打开一个 Excel 表格。恶意宏/公式可能执行代码。请勿启用宏，使用在线预览或只读模式。', icon: 'table_chart' },
+            'xlsx': { icon: 'table_chart', badgeClass: 'type-document', badgeText: 'Excel表格', title: 'Office 文档提示', text: '您即将打开一个 Excel 表格。恶意宏/公式可能执行代码。请勿启用宏，使用在线预览或只读模式打开。', icon: 'table_chart' },
+            'ppt': { icon: 'slideshow', badgeClass: 'type-document', badgeText: 'PPT演示', title: 'Office 文档提示', text: '您即将打开一个 PPT 演示文稿。恶意动作/超链接可能跳转钓鱼网站。请使用只读模式打开。', icon: 'slideshow' },
+            'pptx': { icon: 'slideshow', badgeClass: 'type-document', badgeText: 'PPT演示', title: 'Office 文档提示', text: '您即将打开一个 PPT 演示文稿。恶意动作/超链接可能跳转钓鱼网站。请使用只读模式打开。', icon: 'slideshow' },
+            'txt': { icon: 'description', badgeClass: 'type-document', badgeText: '文本文件', title: '文本文件', text: '您即将打开一个纯文本文件。纯文本通常安全，但可能包含钓鱼链接或诱导性文字。请勿点击文中的可疑链接。', icon: 'description' },
+            'md': { icon: 'description', badgeClass: 'type-document', badgeText: 'Markdown', title: 'Markdown 文件', text: '您即将打开一个 Markdown 文件。MD 文件可能渲染包含恶意链接的 HTML。请确认来源可信。', icon: 'description' },
+            'json': { icon: 'data_object', badgeClass: 'type-code', badgeText: 'JSON数据', title: 'JSON 数据文件', text: '您即将查看一个 JSON 数据文件。JSON 通常安全，但可能包含敏感信息（Token、密钥等）。请勿上传含密钥的 JSON 到公开平台。', icon: 'data_object' },
+            'xml': { icon: 'code', badgeClass: 'type-code', badgeText: 'XML文件', title: 'XML 文件', text: '您即将查看一个 XML 文件。XXE（XML外部实体注入）漏洞曾大规模危害服务器。请勿解析不可信的 XML。', icon: 'code' },
+        };
+        
+        // 默认配置
+        const defaultConfig = {
+            icon: 'description',
+            badgeClass: 'type-other',
+            badgeText: '未知文件',
+            title: '安全提示',
+            text: '您即将访问一个未知类型的文件，我们无法确定该文件是否安全。请在确认安全之后再访问。',
+            icon: 'description'
+        };
+        
+        // 获取URL参数
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUrl = urlParams.get('url') || '';
+        const fileType = urlParams.get('type') || '';
+        
+        // 获取文件扩展名
+        let ext = '';
+        try {
+            const urlPath = new URL(targetUrl).pathname;
+            ext = urlPath.split('.').pop().toLowerCase();
+        } catch (e) {
+            // 如果URL解析失败，尝试从type参数或URL路径获取
+            if (fileType) {
+                ext = fileType.toLowerCase();
+            } else {
+                ext = targetUrl.split('.').pop().toLowerCase().split('?')[0].split('#')[0];
+            }
+        }
+        
+        // 获取配置
+        const config = fileTypeConfig[ext] || defaultConfig;
+        
+        // 更新页面内容
+        document.getElementById('fileIcon').textContent = config.icon;
+        document.getElementById('fileIcon').className = 'icon ' + (config.icon === 'memory' ? 'icon-executable' : 
+                            config.icon === 'code' ? 'icon-code' :
+                            config.icon === 'folder_zip' ? 'icon-archive' :
+                            config.icon === 'image' ? 'icon-media' :
+                            config.icon === 'movie' || config.icon === 'music_note' ? 'icon-media' :
+                            config.icon === 'picture_as_pdf' || config.icon === 'description' || config.icon === 'table_chart' || config.icon === 'slideshow' ? 'icon-document' :
+                            config.icon === 'folder_zip' ? 'icon-archive' :
+                            config.icon === 'data_object' ? 'icon-code' : 'icon-default');
+        
+        document.getElementById('fileTypeBadge').textContent = config.badgeText;
+        document.getElementById('fileTypeBadge').className = 'file-type-badge ' + config.badgeClass;
+        document.getElementById('warningTitle').textContent = config.title;
+        document.getElementById('warningText').textContent = config.text;
+        document.getElementById('fileIcon').textContent = config.icon;
         
         // 显示目标地址
         document.getElementById('targetUrl').textContent = targetUrl;
