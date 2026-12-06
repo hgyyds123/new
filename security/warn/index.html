@@ -200,7 +200,7 @@
             font-weight: 500;
             margin-bottom: 16px;
         }
-        .type-html { background: #fce4ec; color: #c2185b; }
+        .type-code { background: #e8eaf6; color: #283593; }
         .type-script { background: #f3e5f5; color: #7b1fa2; }
         .type-executable { background: #fce4ec; color: #c62828; }
         .type-archive { background: #fff3e0; color: #e65100; }
@@ -232,33 +232,28 @@
     </div>
 
     <script>
-        // 获取URL参数
-        const urlParams = new URLSearchParams(window.location.search);
-        const targetUrl = urlParams.get('url') || '';
-        const fileType = urlParams.get('type') || '';
-        
         // 文件类型配置
         const fileTypeConfig = {
-            'html': { icon: 'code', badgeClass: 'type-code', badgeText: '代码文件', title: '代码文件风险提示', text: '您即将打开一个代码/脚本文件。恶意脚本可能窃取数据、劫持账号或执行危险操作。请确认来源可信后再打开。', icon: 'code' },
+            // 代码/脚本类
             'html': { icon: 'code', badgeClass: 'type-code', badgeText: '代码文件', title: '代码文件风险提示', text: '您即将打开一个代码/脚本文件。恶意脚本可能窃取数据、劫持账号或执行危险操作。请确认来源可信后再打开。', icon: 'code' },
             'htm': { icon: 'code', badgeClass: 'type-code', badgeText: '代码文件', title: '代码文件风险提示', text: '您即将打开一个代码/脚本文件。恶意脚本可能窃取数据、劫持账号或执行危险操作。请确认来源可信后再打开。', icon: 'code' },
-            'js': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 JavaScript 脚本文件。恶意脚本可在浏览器中执行任意代码，可能窃取 Cookie、劫持会话或重定向到钓鱼网站。请务必确认来源可信。', icon: 'code' },
             'js': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 JavaScript 脚本文件。恶意脚本可在浏览器中执行任意代码，可能窃取 Cookie、劫持会话或重定向到钓鱼网站。请务必确认来源可信。', icon: 'code' },
             'ts': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 TypeScript 脚本文件。与 JS 类似，恶意代码可在浏览器中执行。请确认来源可信。', icon: 'code' },
             'py': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 Python 脚本文件。虽然浏览器通常不直接执行 Python，但恶意脚本可能诱导您下载运行。请确认来源可信。', icon: 'code' },
             'sh': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 Shell 脚本文件。在终端执行恶意脚本可能导致系统被控制、数据泄露或勒索软件感染。请务必确认来源可信。', icon: 'code' },
             'bat': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 Windows 批处理脚本。恶意批处理文件可执行系统命令、删除文件、修改注册表等。请务必确认来源可信。', icon: 'code' },
             'ps1': { icon: 'code', badgeClass: 'type-script', badgeText: '脚本文件', title: '脚本文件风险提示', text: '您即将打开一个 PowerShell 脚本。PowerShell 拥有极高系统权限，恶意脚本极其危险。请务必确认来源可信。', icon: 'code' },
-            'exe': { icon: 'memory', badgeClass: 'type-executable', badgeText: '可执行程序', title: '可执行程序高危提示', text: '您即将下载/运行一个可执行程序（.exe/.msi/.app等）。恶意程序可完全控制您的电脑：窃取密码、加密文件勒索、安装后门、挖矿等。仅从官方官网下载，杀毒软件全盘扫描后再运行。', icon: 'memory' },
+            // 可执行程序
             'exe': { icon: 'memory', badgeClass: 'type-executable', badgeText: '可执行程序', title: '可执行程序高危提示', text: '您即将下载/运行一个可执行程序（.exe/.msi/.app等）。恶意程序可完全控制您的电脑：窃取密码、加密文件勒索、安装后门、挖矿等。仅从官方官网下载，杀毒软件全盘扫描后再运行。', icon: 'memory' },
             'msi': { icon: 'memory', badgeClass: 'type-executable', badgeText: '安装包', title: '安装包高危提示', text: '您即将运行一个 Windows 安装包（.msi）。恶意安装包可安装后门、修改系统设置、植入持久化后门。请确认来源为官方官网，并使用杀毒软件扫描。', icon: 'memory' },
-            'app': { icon: 'memory', badgeClass: 'type-executable', badgeText: '应用程序', title: '应用程序高危提示', text: '您即将运行一个 macOS 应用程序。恶意应用可窃取钥匙串、屏幕录制、键盘记录等。请仅从 Mac App Store 或官方官网下载。', icon: 'memory' },
             'apk': { icon: 'memory', badgeClass: 'type-executable', badgeText: '安卓安装包', title: 'APK 安装包提示', text: '您即将安装一个 Android 应用（.apk）。恶意 APK 可获取短信、通讯录、定位、录音等权限。请仅从 Google Play 或官方官网下载，安装前查看权限列表。', icon: 'memory' },
+            // 压缩包
             'zip': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
             'rar': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
             '7z': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
             'tar': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
             'gz': { icon: 'folder_zip', badgeClass: 'type-archive', badgeText: '压缩包', title: '压缩包提示', text: '您即将下载一个压缩包（.zip/.rar/.7z等）。压缩包可能包含恶意脚本、木马程序或钓鱼页面。解压前请用杀毒软件扫描，解压后再次扫描再打开内部文件。', icon: 'folder_zip' },
+            // 图片/媒体
             'jpg': { icon: 'image', badgeClass: 'type-media', badgeText: '图片', title: '图片文件', text: '您即将查看一张图片。图片文件通常安全，但恶意图片可能利用解码器漏洞（如 WebP/HEIC 解码漏洞）执行代码。请保持浏览器和系统更新。', icon: 'image' },
             'jpeg': { icon: 'image', badgeClass: 'type-media', badgeText: '图片', title: '图片文件', text: '您即将查看一张图片。图片文件通常安全，但恶意图片可能利用解码器漏洞（如 WebP/HEIC 解码漏洞）执行代码。请保持浏览器和系统更新。', icon: 'image' },
             'png': { icon: 'image', badgeClass: 'type-media', badgeText: '图片', title: '图片文件', text: '您即将查看一张图片。图片文件通常安全，但恶意图片可能利用解码器漏洞（如 WebP/HEIC 解码漏洞）执行代码。请保持浏览器和系统更新。', icon: 'image' },
@@ -268,6 +263,7 @@
             'mp4': { icon: 'movie', badgeClass: 'type-media', badgeText: '视频', title: '视频文件', text: '您即将播放一个视频。视频文件通常安全，但畸形视频可能利用解码器漏洞。请保持浏览器和播放器更新。', icon: 'movie' },
             'mp3': { icon: 'music_note', badgeClass: 'type-media', badgeText: '音频', title: '音频文件', text: '您即将播放一段音频。音频文件通常安全。', icon: 'music_note' },
             'wav': { icon: 'music_note', badgeClass: 'type-media', badgeText: '音频', title: '音频文件', text: '您即将播放一段音频。音频文件通常安全。', icon: 'music_note' },
+            // 文档
             'pdf': { icon: 'picture_as_pdf', badgeClass: 'type-document', badgeText: 'PDF文档', title: 'PDF 文档提示', text: '您即将打开一个 PDF 文档。恶意 PDF 可能包含 JavaScript、嵌入恶意链接或利用阅读器漏洞。建议使用浏览器内置阅读器而非 Adobe Reader 打开。', icon: 'picture_as_pdf' },
             'doc': { icon: 'description', badgeClass: 'type-document', badgeText: 'Word文档', title: 'Office 文档提示', text: '您即将打开一个 Word 文档。恶意宏病毒曾大规模传播。请勿启用宏，使用在线预览或只读模式打开。', icon: 'description' },
             'docx': { icon: 'description', badgeClass: 'type-document', badgeText: 'Word文档', title: 'Office 文档提示', text: '您即将打开一个 Word 文档。恶意宏病毒曾大规模传播。请勿启用宏，使用在线预览或只读模式打开。', icon: 'description' },
@@ -302,7 +298,6 @@
             const urlPath = new URL(targetUrl).pathname;
             ext = urlPath.split('.').pop().toLowerCase();
         } catch (e) {
-            // 如果URL解析失败，尝试从type参数或URL路径获取
             if (fileType) {
                 ext = fileType.toLowerCase();
             } else {
@@ -314,15 +309,20 @@
         const config = fileTypeConfig[ext] || defaultConfig;
         
         // 更新页面内容
-        document.getElementById('fileIcon').textContent = config.icon;
-        document.getElementById('fileIcon').className = 'icon ' + (config.icon === 'memory' ? 'icon-executable' : 
-                            config.icon === 'code' ? 'icon-code' :
-                            config.icon === 'folder_zip' ? 'icon-archive' :
-                            config.icon === 'image' ? 'icon-media' :
-                            config.icon === 'movie' || config.icon === 'music_note' ? 'icon-media' :
-                            config.icon === 'picture_as_pdf' || config.icon === 'description' || config.icon === 'table_chart' || config.icon === 'slideshow' ? 'icon-document' :
-                            config.icon === 'folder_zip' ? 'icon-archive' :
-                            config.icon === 'data_object' ? 'icon-code' : 'icon-default');
+        const iconEl = document.getElementById('fileIcon');
+        const badgeEl = document.getElementById('fileTypeBadge');
+        
+        iconEl.textContent = config.icon;
+        iconEl.className = 'icon';
+        if (config.icon === 'memory') iconEl.classList.add('icon-executable');
+        else if (config.icon === 'code') iconEl.classList.add('icon-code');
+        else if (config.icon === 'folder_zip') iconEl.classList.add('icon-archive');
+        else if (config.icon === 'image') iconEl.classList.add('icon-media');
+        else if (config.icon === 'movie' || config.icon === 'music_note') iconEl.classList.add('icon-media');
+        else if (config.icon === 'picture_as_pdf' || config.icon === 'description' || config.icon === 'table_chart' || config.icon === 'slideshow') iconEl.classList.add('icon-document');
+        else if (config.icon === 'folder_zip') iconEl.classList.add('icon-archive');
+        else if (config.icon === 'data_object') iconEl.classList.add('icon-code');
+        else iconEl.classList.add('icon-default');
         
         document.getElementById('fileTypeBadge').textContent = config.badgeText;
         document.getElementById('fileTypeBadge').className = 'file-type-badge ' + config.badgeClass;
