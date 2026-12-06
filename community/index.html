@@ -44,7 +44,7 @@
         .btn-filled { background-color: var(--primary); color: var(--on-primary); font-size: 14px; padding: 8px 20px; border-radius: 9999px; }
 
         .layout { display: flex; flex: 1; max-width: 1400px; margin: 0 auto; width: 100%; }
-        .sidebar { width: 200px; padding: 24px 16px; border-right: 1px solid var(--outline-variant); }
+        .sidebar { width: 200px; padding: 24px 16px; border-right: 1px solid var(--outline-variant); position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto; }
         .sidebar-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 9999px; font-size: 14px; font-weight: 500; color: var(--text-sub); cursor: pointer; margin-bottom: 8px; }
         .sidebar-item:hover { background: var(--surface-variant); }
         .sidebar-item.active { background: var(--primary-container); color: var(--on-primary-container); }
