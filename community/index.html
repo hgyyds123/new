@@ -451,7 +451,7 @@
                         <div class="post-title">${escapeHtml(data.title)}</div>
                         <div class="post-preview">${renderRichText(data.content)}</div>
                         ${data.image_url ? `<img class="post-img" src="${escapeHtml(data.image_url)}" loading="eager" alt="">` : ''}
-                        ${data.file_url ? `<div class="post-file" style="margin-top:8px;padding:8px 12px;background:var(--surface-variant);border-radius:8px;display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined" style="font-size:20px;">insert_drive_file</span><a href="${escapeHtml(data.file_url)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(data.file_name || '附件')}</a></div>` : ''}
+                        ${data.file_url ? `<div class="post-file" style="margin-top:8px;padding:8px 12px;background:var(--surface-variant);border-radius:8px;display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined" style="font-size:20px;">insert_drive_file</span><a href="${isHtmlFile(data.file_url) ? '/security/warn/index.html?url=' + encodeURIComponent(data.file_url) : escapeHtml(data.file_url)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(data.file_name || '附件')}</a></div>` : ''}
                     </div>
                 `;
             } else {
