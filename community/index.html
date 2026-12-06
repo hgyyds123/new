@@ -49,6 +49,10 @@
         .sidebar-item:hover { background: var(--surface-variant); }
         .sidebar-item.active { background: var(--primary-container); color: var(--on-primary-container); }
 
+        /* 头像样式 */
+        .avatar-small { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; margin-right: 8px; flex-shrink: 0; }
+        .avatar-placeholder-small { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-variant); display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; flex-shrink: 0; font-size: 14px; color: var(--text-sub); }
+
         .main-content { flex: 1; padding: 32px; display: flex; flex-direction: column; align-items: center; }
         .post-list { width: 100%; max-width: 700px; display: flex; flex-direction: column; gap: 16px; }
 
@@ -346,8 +350,8 @@
             list.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-sub);">加载中...</div>';
 
             try {
-                let postUrl = `${SUPABASE_URL}/rest/v1/posts?order=created_at.desc`;
-                let voteUrl = `${SUPABASE_URL}/rest/v1/votes?order=created_at.desc`;
+                let postUrl = `${SUPABASE_URL}/rest/v1/posts?order=created_at.desc&select=*,author:profiles!author_id(avatar_url)`;
+                let voteUrl = `${SUPABASE_URL}/rest/v1/votes?order=created_at.desc&select=*,profiles!user_id(avatar_url)`;
                 
                 if (currentCategory !== "全部") {
                     postUrl += `&category=eq.${encodeURIComponent(currentCategory)}`;
@@ -447,7 +451,7 @@
             if (item.type === 'post') {
                 html = `
                     <div class="post-main">
-                        <div class="post-meta">${data.is_pinned ? '<span class="pin-tag">[置顶]</span>' : ''}<span>${nameHtml(data.author_id, data.author_name, data.author?.avatar_url)}</span><span>· ${timeAgo(data.created_at)}</span><span style="margin-left:12px;"><span class="meta-ic material-symbols-outlined">chat_bubble</span>${comments.length}</span><span style="color:var(--error); margin-left:auto;">${likes.length} 赞</span></div>
+                        <div class="post-meta">${data.is_pinned ? '<span class="pin-tag">[置顶]</span>' : ''}<span>${nameHtml(data.author_id, data.author_name)}</span><span>· ${timeAgo(data.created_at)}</span><span style="margin-left:12px;"><span class="meta-ic material-symbols-outlined">chat_bubble</span>${comments.length}</span><span style="color:var(--error); margin-left:auto;">${likes.length} 赞</span></div>
                         <div class="post-title">${escapeHtml(data.title)}</div>
                         <div class="post-preview">${renderRichText(data.content)}</div>
                         ${data.image_url ? `<img class="post-img" src="${escapeHtml(data.image_url)}" loading="eager" alt="">` : ''}
@@ -474,7 +478,7 @@
                 });
                 html = `
                     <div class="post-main">
-                        <div class="post-meta"><span style="color:var(--primary);">[投票]</span><span>${nameHtml(data.user_id, data.username, data.user?.avatar_url)}</span><span>· ${timeAgo(data.created_at)}</span><span style="margin-left:12px;"><span class="meta-ic material-symbols-outlined">chat_bubble</span>${comments.length}</span><span style="color:var(--error); margin-left:auto;">${likes.length} 赞</span></div>
+                        <div class="post-meta"><span style="color:var(--primary);">[投票]</span><span>${nameHtml(data.user_id, data.username)}</span><span>· ${timeAgo(data.created_at)}</span><span style="margin-left:12px;"><span class="meta-ic material-symbols-outlined">chat_bubble</span>${comments.length}</span><span style="color:var(--error); margin-left:auto;">${likes.length} 赞</span></div>
                         <div class="post-title">${escapeHtml(data.title)}</div>
                         <div class="vote-options">${optsHtml}</div>
                     </div>
@@ -491,7 +495,7 @@
                     try { lk = Array.isArray(c.likes) ? c.likes : (c.likes ? JSON.parse(c.likes) : []); } catch(e) { lk = []; }
                     return `
                         <div class="comment-item">
-                            <div class="comment-meta">${nameHtml(c.user_id, c.username, c.user?.avatar_url)}<span class="comment-time">${timeAgo(c.created_at)}</span><span class="comment-like" data-likes='${JSON.stringify(lk)}' onclick="likeComment(event, '${c.id}')"><span class="material-symbols-outlined like-ic">thumb_up</span><span class="like-count">${lk.length}</span></span><span class="comment-like" onclick="setReplyTarget(event, '${data.id}', '${rootId}', '${jsStr(c.username)}', '${jsStr(c.user_id || '')}')">回复</span></div>
+                            <div class="comment-meta">${nameHtml(c.user_id, c.username)}<span class="comment-time">${timeAgo(c.created_at)}</span><span class="comment-like" data-likes='${JSON.stringify(lk)}' onclick="likeComment(event, '${c.id}')"><span class="material-symbols-outlined like-ic">thumb_up</span><span class="like-count">${lk.length}</span></span><span class="comment-like" onclick="setReplyTarget(event, '${data.id}', '${rootId}', '${jsStr(c.username)}', '${jsStr(c.user_id || '')}')">回复</span></div>
                             <div class="comment-text">${renderRichText(c.content)}</div>
                         </div>
                     `;
@@ -847,8 +851,8 @@
         const V_SVG = `<svg class="v-badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d9bf0" d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.05 3.87l-3.24-3.24 1.41-1.41 1.83 1.83 4.24-4.24 1.41 1.41-5.65 5.65z"/></svg>`;
         function nameHtml(id, fallback, avatarUrl) {
             const n = escapeHtml(fallback || '匿名');
-            const avatar = avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" class="avatar-sm" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;">` : '<span class="avatar-placeholder-sm" style="width:28px;height:28px;border-radius:50%;background:var(--surface-variant);display:inline-flex;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle;"><span class="material-symbols-outlined" style="font-size:16px;">person</span></span>';
-            const link = `<a href="/user/?id=${id}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit;">${avatar}<span>${n}</span></a>`;
+            const avatar = avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" class="avatar-small" alt="">` : `<span class="avatar-placeholder-small"></span>`;
+            const link = `<a href="/user/?id=${id}" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;">${avatar}<span>${n}</span></a>`;
             return adminIds.has(id) ? `${link} ${V_SVG}` : link;
         }
 
