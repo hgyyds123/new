@@ -257,7 +257,7 @@
         let currentSearch = "";
         let searchTimer = null;
         let currentUser = null;
-        let isAdmin = false;
+        let avatarMap = {};
         let adminIds = new Set(); // 蓝V认证：所有管理员的 auth UUID 集合
 
         window.addEventListener('DOMContentLoaded', async () => {
@@ -439,7 +439,7 @@
                     renderItem(item, itemComments, list);
                 });
             } catch (e) {
-                console.error(e);
+                console.error('loadContent error:', e);
                 list.innerHTML = '<div style="text-align:center; padding:40px; color:var(--error);">加载失败</div>';
             }
         }
@@ -615,7 +615,7 @@
                 alert("投票成功");
                 loadContent();
             } catch (e) { 
-                console.error(e);
+                console.error('loadContent error:', e);
                 alert("网络异常"); 
             }
         };
@@ -658,7 +658,7 @@
                     alert(`回复失败 HTTP ${res.status}\n${raw.slice(0, 500)}`);
                 }
             } catch (e) {
-                console.error(e);
+                console.error('loadContent error:', e);
                 alert(`网络异常: ${e && e.message ? e.message : e}`);
             }
         };
@@ -672,7 +672,7 @@
                     headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
                     body: JSON.stringify({ user_id: targetUserId, type: type, post_id: String(postId), actor_name: actorName, content: String(content || '').slice(0, 60) })
                 });
-            } catch (e) { console.error(e); }
+            } catch (e) { console.error('loadContent error:', e); }
         }
 
         // 双击点赞（修复容错）
@@ -856,7 +856,7 @@
                     return; // 弹窗保持打开，方便重试
                 }
             } catch (e) {
-                console.error(e);
+                console.error('loadContent error:', e);
                 alert(`创建投票网络异常: ${e && e.message ? e.message : e}`);
                 return;
             }
