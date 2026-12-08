@@ -381,9 +381,7 @@
                 const allComments = await commentsRes.json();
 
                 // 预拉取所有用户头像，避免 join 导致 400
-                let avatarMap = {};
-                try {
-                    const pRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=id,avatar_url`, {
+                avatarMap = {};
                         headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
                     });
                     const pData = await pRes.json();
@@ -871,7 +869,7 @@
         };
 
         // 蓝V认证标：管理员名字后面的小蓝V（hg官方）
-        const V_SVG = `<span class="material-symbols-outlined" style="color:#1d9bf0;font-size:16px;vertical-align:middle;margin-left:3px;">verified</span>`;
+        const V_SVG = `<svg class="v-badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d9bf0" d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.05 3.87l-3.24-3.24 1.41-1.41 1.83 1.83 4.24-4.24 1.41 1.41-5.65 5.65z"/></svg>`;
         function nameHtml(id, fallback, avatarUrl) {
             const n = escapeHtml(fallback || '匿名');
             // 头像URL：优先用数据库的avatar_url，没有则从head bucket按UUID构造
