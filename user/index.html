@@ -161,6 +161,7 @@
     function renderProfile(p) {
         document.getElementById('profileName').textContent = p.username || '匿名用户';
         document.getElementById('profileId').textContent = p.id;
+        document.getElementById('profileBio').textContent = p.bio || '这个人很懒，什么都没有留下。';
 
         const avatarEl = document.getElementById('profileAvatar');
         if (p.avatar_url) {
@@ -331,14 +332,17 @@
         document.getElementById('editProfileBtn').textContent = editMode ? '取消编辑' : '编辑资料';
 
         const nameEl = document.getElementById('profileName');
+        const bioEl = document.getElementById('profileBio');
 
         if (editMode) {
             // 替换为输入框
             nameEl.innerHTML = `<input type="text" id="editName" value="${escapeHtml(profileData.username || '')}" style="font-size:20px;font-weight:600;border:none;background:transparent;width:100%;text-align:center;">`;
+            bioEl.innerHTML = `<textarea id="editBio" rows="3" style="width:100%;font-size:14px;border:1px solid var(--outline-variant);border-radius:8px;padding:8px;">${escapeHtml(profileData.bio || '')}</textarea>`;
             document.getElementById('profileAvatar').style.cursor = 'pointer';
             document.getElementById('profileAvatar').onclick = () => document.getElementById('avatarInput').click();
         } else {
             nameEl.textContent = profileData.username || '匿名用户';
+            bioEl.textContent = profileData.bio || '这个人很懒，什么都没有留下。';
             document.getElementById('profileAvatar').style.cursor = 'default';
             document.getElementById('profileAvatar').onclick = null;
         }
