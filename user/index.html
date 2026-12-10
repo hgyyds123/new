@@ -357,27 +357,28 @@
         const newName = nameInput ? nameInput.value.trim() : '';
         const newBio = bioInput ? bioInput.value.trim() : '';
 
+        const updateBody = {};
+        if (newName !== '') updateBody.username = newName;
+        if (newBio !== '') updateBody.bio = newBio;
+
         try {
+            // 先上传头像（如果有）
+            const avatarFile = document.getElementById('avatarInput').files[0];
+            if (avatarFile) {
+                const fileName = `avatars/${myUserId}/${Date.now()}_${avatarFile.name}`;
+                const { error } = await db.storage.from('community').upload(fileName, avatarFile, { upsert: true });
+                if (!error) {
+                    updateBody.avatar_url = `${SUPABASE_URL}/storage/v1/object/public/community/${fileName}`;
+                }
+            }
+
             const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}`, {
                 method: 'PATCH',
                 headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", "Prefer": "return=representation" },
-                body: JSON.stringify({ username: newName || null, bio: newBio || null })
+                body: JSON.stringify(updateBody)
             });
+
             if (res.ok) {
-                // 头像上传
-                const avatarFile = document.getElementById('avatarInput').files[0];
-                if (avatarFile) {
-                    const fileName = `avatars/${myUserId}/${Date.now()}_${avatarFile.name}`;
-                    const { error } = await db.storage.from('community').upload(fileName, avatarFile, { upsert: true });
-                    if (!error) {
-                        const avatarUrl = `${SUPABASE_URL}/storage/v1/object/public/community/${fileName}`;
-                        await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}`, {
-                            method: 'PATCH',
-                            headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
-                            body: JSON.stringify({ avatar_url: avatarUrl })
-                        });
-                    }
-                }
                 toggleEditMode();
                 // 重新加载资料
                 const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}&select=*`, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } });
@@ -388,7 +389,9 @@
                 }
                 alert('资料已更新');
             } else {
-                alert('更新失败');
+                const errText = await res.text();
+                console.error('PATCH failed:', res.status, errText);
+                alert('更新失败 HTTP ' + res.status + '\n' + errText.slice(0, 500));
             }
         } catch(e) {
             alert('网络异常: ' + e.message);
