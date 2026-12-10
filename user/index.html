@@ -10,6 +10,7 @@
   .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; }
 </style>
 <script src="/config.js"></script>
+<script src="/notif.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root { --bg-color: #F8F9FA; --surface: #FFFFFF; --surface-variant: #F0F4F9; --text-main: #1F1F1F; --text-sub: #444746; --outline-variant: #C4C7C5; --primary: #0b57d0; --on-primary: #FFFFFF; --primary-container: #d3e3fd; --error: #B3261E; }
@@ -76,6 +77,11 @@
       <span><b id="statFollowing">0</b> 关注</span>
     </div>
     <div class="profile-actions" id="profileActions"></div>
+    <div id="editActions" style="display:none;margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-filled" id="saveEditBtn">保存</button>
+        <button class="btn-text" id="cancelEditBtn">取消</button>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+    </div>
   </div>
 
   <div class="tabs">
@@ -172,7 +178,10 @@
                 <button class="btn-text" onclick="sendMessageToUser('${escapeHtml(p.username || p.id)}', '${p.id}')">发消息</button>
             `;
         } else if (myUserId === p.id) {
-            actions.innerHTML = `<a href="/account/" class="btn-text">编辑资料</a>`;
+            actions.innerHTML = `
+                <button class="btn-filled" id="editProfileBtn" onclick="toggleEditMode()">编辑资料</button>
+            `;
+            // 如果已经有编辑模式按钮，不重复绑定
         }
     }
 
@@ -312,6 +321,88 @@
             content.innerHTML = html;
         } catch(e) { content.innerHTML = '<div class="empty">加载失败</div>'; }
     }
+
+    // ===== 编辑资料功能（仅自己可见） =====
+    let editMode = false;
+
+    function toggleEditMode() {
+        if (!myUserId || myUserId !== profileData.id) return;
+        editMode = !editMode;
+        document.getElementById('editActions').style.display = editMode ? 'flex' : 'none';
+        document.getElementById('editProfileBtn').textContent = editMode ? '取消编辑' : '编辑资料';
+
+        const nameEl = document.getElementById('profileName');
+        const bioEl = document.getElementById('profileBio');
+
+        if (editMode) {
+            // 替换为输入框
+            nameEl.innerHTML = `<input type="text" id="editName" value="${escapeHtml(profileData.username || '')}" style="font-size:20px;font-weight:600;border:none;background:transparent;width:100%;text-align:center;">`;
+            bioEl.innerHTML = `<textarea id="editBio" rows="3" style="width:100%;font-size:14px;border:1px solid var(--outline-variant);border-radius:8px;padding:8px;">${escapeHtml(profileData.bio || '')}</textarea>`;
+            document.getElementById('profileAvatar').style.cursor = 'pointer';
+            document.getElementById('profileAvatar').onclick = () => document.getElementById('avatarInput').click();
+        } else {
+            nameEl.textContent = profileData.username || '匿名用户';
+            bioEl.textContent = profileData.bio || '这个人很懒，什么都没有留下。';
+            document.getElementById('profileAvatar').style.cursor = 'default';
+            document.getElementById('profileAvatar').onclick = null;
+        }
+    }
+
+    document.getElementById('cancelEditBtn').onclick = () => toggleEditMode();
+
+    document.getElementById('saveEditBtn').onclick = async () => {
+        if (!myUserId || !profileData) return;
+        const nameInput = document.getElementById('editName');
+        const bioInput = document.getElementById('editBio');
+        const newName = nameInput ? nameInput.value.trim() : '';
+        const newBio = bioInput ? bioInput.value.trim() : '';
+
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}`, {
+                method: 'PATCH',
+                headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", "Prefer": "return=representation" },
+                body: JSON.stringify({ username: newName || null, bio: newBio || null })
+            });
+            if (res.ok) {
+                // 头像上传
+                const avatarFile = document.getElementById('avatarInput').files[0];
+                if (avatarFile) {
+                    const fileName = `avatars/${myUserId}/${Date.now()}_${avatarFile.name}`;
+                    const { error } = await db.storage.from('community').upload(fileName, avatarFile, { upsert: true });
+                    if (!error) {
+                        const avatarUrl = `${SUPABASE_URL}/storage/v1/object/public/community/${fileName}`;
+                        await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}`, {
+                            method: 'PATCH',
+                            headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
+                            body: JSON.stringify({ avatar_url: avatarUrl })
+                        });
+                    }
+                }
+                toggleEditMode();
+                // 重新加载资料
+                const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}&select=*`, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } });
+                const d = await r.json();
+                if (d && d.length > 0) {
+                    profileData = d[0];
+                    renderProfile(profileData);
+                }
+                alert('资料已更新');
+            } else {
+                alert('更新失败');
+            }
+        } catch(e) {
+            alert('网络异常: ' + e.message);
+        }
+    };
+
+    // 头像选择后直接预览（可选，保存时上传）
+    document.getElementById('avatarInput').onchange = function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const avatarEl = document.getElementById('profileAvatar');
+        avatarEl.innerHTML = `<img src="${url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+    };
 
     init();
 </script>
