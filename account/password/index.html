@@ -10,6 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hg 密码 · hg 账号</title>
 
+<script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 /* 保持全站统一的 M3 主题变量 */
@@ -115,8 +116,8 @@ h1{font-size:28px;font-weight:500;margin:8px 0 24px;padding:0 8px}
 </main>
 
 <script>
-    const SUPABASE_URL = "https://ufzywoswueqcxyopupjq.supabase.co";
-    const SUPABASE_KEY = "sb_publishable__aIeUQuHcERXr2KUj6KQuA_UkCYMw8p";
+    const SUPABASE_URL = CONFIG.SUPABASE_URL;
+    const SUPABASE_KEY = CONFIG.SUPABASE_KEY;
     const { createClient } = supabase;
     const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 

@@ -1,0 +1,160 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [20] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>三个月 33 次版本记录，从 v1.0.0 走到 v1.6.2</p>
+      </content>
+    </shape>
+    <!-- citation: [20] -->
+    <shape type="text" topLeftX="56" topLeftY="100" width="540" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(168,199,250)" wrap="false">
+        <p>2026-09-12 网站上线 · 截至 2026-12-06 仍在更新</p>
+      </content>
+    </shape>
+
+    <line startX="72" startY="152" endX="72" endY="452">
+      <border color="rgb(52,54,60)" width="2"/>
+    </line>
+
+    <!-- citation: [20] -->
+    <shape type="ellipse" topLeftX="66" topLeftY="164" width="12" height="12">
+      <fill>
+        <fillColor color="rgb(168,199,250)"/>
+      </fill>
+    </shape>
+    <!-- citation: [20] -->
+    <shape type="text" topLeftX="96" topLeftY="152" width="104" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>09-12</p>
+      </content>
+    </shape>
+    <!-- citation: [20] -->
+    <shape type="text" topLeftX="204" topLeftY="152" width="396" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>v1.0.0 网站上线</p>
+      </content>
+    </shape>
+
+    <!-- citation: [25] -->
+    <shape type="ellipse" topLeftX="66" topLeftY="212" width="12" height="12">
+      <fill>
+        <fillColor color="rgb(168,199,250)"/>
+      </fill>
+    </shape>
+    <!-- citation: [25] -->
+    <shape type="text" topLeftX="96" topLeftY="200" width="104" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>09-16</p>
+      </content>
+    </shape>
+    <!-- citation: [25] -->
+    <shape type="text" topLeftX="204" topLeftY="200" width="396" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>v1.0.2 聊天室上线</p>
+      </content>
+    </shape>
+
+    <!-- citation: [8] -->
+    <shape type="ellipse" topLeftX="66" topLeftY="260" width="12" height="12">
+      <fill>
+        <fillColor color="rgb(168,199,250)"/>
+      </fill>
+    </shape>
+    <!-- citation: [8] -->
+    <shape type="text" topLeftX="96" topLeftY="248" width="104" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>09-18</p>
+      </content>
+    </shape>
+    <!-- citation: [8] -->
+    <shape type="text" topLeftX="204" topLeftY="248" width="396" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>v1.1.1 心理关怀页面</p>
+      </content>
+    </shape>
+
+    <!-- citation: [21] -->
+    <shape type="ellipse" topLeftX="66" topLeftY="308" width="12" height="12">
+      <fill>
+        <fillColor color="rgb(168,199,250)"/>
+      </fill>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="96" topLeftY="296" width="104" height="52">
+      <content textType="body" fontSize="16" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>09-22 起</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="204" topLeftY="296" width="396" height="52">
+      <content textType="body" fontSize="16" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(243,244,246)">
+        <p>聊天室接入 AI，模型连续四次升级</p>
+      </content>
+    </shape>
+
+    <!-- citation: [22][23] -->
+    <shape type="ellipse" topLeftX="66" topLeftY="368" width="12" height="12">
+      <fill>
+        <fillColor color="rgb(168,199,250)"/>
+      </fill>
+    </shape>
+    <!-- citation: [22][23] -->
+    <shape type="text" topLeftX="96" topLeftY="356" width="104" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>10 月</p>
+      </content>
+    </shape>
+    <!-- citation: [22][23] -->
+    <shape type="text" topLeftX="204" topLeftY="356" width="396" height="52">
+      <content textType="body" fontSize="16" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(243,244,246)">
+        <p>社区板块、2FA、开发者门户与 Flash 游戏下载陆续上线</p>
+      </content>
+    </shape>
+
+    <!-- citation: [22][24] -->
+    <shape type="ellipse" topLeftX="66" topLeftY="428" width="12" height="12">
+      <fill>
+        <fillColor color="rgb(232,240,254)"/>
+      </fill>
+    </shape>
+    <!-- citation: [22][24] -->
+    <shape type="text" topLeftX="96" topLeftY="416" width="104" height="52">
+      <content textType="body" fontSize="16" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>11-12 月</p>
+      </content>
+    </shape>
+    <!-- citation: [22][24] -->
+    <shape type="text" topLeftX="204" topLeftY="416" width="396" height="52">
+      <content textType="body" fontSize="16" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(243,244,246)">
+        <p>社区补齐投票与附件、推出安卓安装包、修复一批社区问题</p>
+      </content>
+    </shape>
+
+    <!-- citation: [20] -->
+    <img src="PSlVbSwzrobVRQxRsN4c45LFneb" topLeftX="624" topLeftY="100" width="220" height="366">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [20] -->
+      <p>更新日志是理解这个平台最快的地方，三个月记了 33 条版本变化，从 v1.0.0 到 v1.6.2。</p>
+      <!-- citation: [25] -->
+      <p>9 月 12 日网站上线，四天后聊天室上线，再过两天心理关怀页面就出来了。</p>
+      <!-- citation: [21] -->
+      <p>9 月下旬聊天室接上 AI，之后模型一路升级。</p>
+      <!-- citation: [22][23] -->
+      <p>10 月补上社区、两步验证、开发者门户和游戏下载。</p>
+      <!-- citation: [22][24] -->
+      <p>11 月到 12 月，社区功能补齐，安卓安装包也发了出来。</p>
+    </content>
+  </note>
+</slide>

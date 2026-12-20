@@ -1,0 +1,359 @@
+{
+  "references": [
+    {
+      "id": 1,
+      "fact": "hg 是个人平台，集成实时聊天、社区分享与复古游戏；首页标语为“你好，世界。”",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/",
+          "locator": "首页首屏",
+          "evidence": "你好，世界。 这是我的个人平台，集成了实时聊天、社区分享与复古游戏。你要干些什么？"
+        }
+      ],
+      "kind": "direct",
+      "status": "网站首页当前展示内容"
+    },
+    {
+      "id": 2,
+      "fact": "Talkroom 聊天室基于 Supabase 实时通信，支持公聊、私聊、在线状态与 AI 助手",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/",
+          "locator": "核心功能 - Talkroom 聊天室",
+          "evidence": "基于 Supabase 实时通信。支持公聊、私聊、在线状态与 AI 助手。"
+        }
+      ],
+      "kind": "direct",
+      "status": "网站首页当前展示内容"
+    },
+    {
+      "id": 3,
+      "fact": "Talkroom 支持公共大厅、一对一私聊、在线状态同步，内置敏感词过滤与账号系统",
+      "sources": [
+        {
+          "source": "https://developers.hg1.dpdns.org/",
+          "locator": "平台服务与功能 - Talkroom 实时通信",
+          "evidence": "基于 Supabase Realtime 构建的极速通信模块。支持公共大厅、一对一私聊、在线状态同步，并内置了敏感词过滤与账号系统。"
+        }
+      ],
+      "kind": "direct",
+      "status": "开发者门户当前展示内容"
+    },
+    {
+      "id": 4,
+      "fact": "hg AI 助手调用云端大语言模型 (LLM)，支持知识库问答、长短文本生成，底层通过 Wasmer Edge 实时处理并返回结果",
+      "sources": [
+        {
+          "source": "https://developers.hg1.dpdns.org/",
+          "locator": "平台服务与功能 - hg AI 助手",
+          "evidence": "调用云端大语言模型 (LLM) 的对话机器人。支持知识库问答、长短文本生成，底层通过 Wasmer Edge 实时处理并返回结果。"
+        }
+      ],
+      "kind": "direct",
+      "status": "开发者门户当前展示内容"
+    },
+    {
+      "id": 5,
+      "fact": "开发者可通过 Webhook 或 API 在聊天室中调用 hg AI；接口为 POST https://hgai-61677.wasmer.app/webhook",
+      "sources": [
+        {
+          "source": "https://developers.hg1.dpdns.org/",
+          "locator": "开发者 API - 让 AI 接入你的应用",
+          "evidence": "你可以在聊天室中通过 Webhook 或 API 直接调用 hg AI，为你的项目注入智能。 POST https://hgai-61677.wasmer.app/webhook"
+        }
+      ],
+      "kind": "direct",
+      "status": "开发者门户当前展示内容"
+    },
+    {
+      "id": 6,
+      "fact": "Community 是异步发帖讨论区，支持发布长图文、点赞、评论与楼中楼评论",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/",
+          "locator": "核心功能 - Community 社区",
+          "evidence": "异步发帖讨论区。支持发布长文、点赞与评论互动。"
+        },
+        {
+          "source": "https://developers.hg1.dpdns.org/",
+          "locator": "平台服务与功能 - Community 社区广场",
+          "evidence": "异步发帖与讨论系统。支持发布长图文、点赞互动与楼中楼评论。所有数据安全存储在云端"
+        }
+      ],
+      "kind": "direct",
+      "status": "网站当前展示内容"
+    },
+    {
+      "id": 7,
+      "fact": "GS 提供经典 Flash 游戏下载与在线游玩，如行政区狙击、地形拼图，同时提供运行环境工具",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/",
+          "locator": "核心功能 - GS 游戏与工具",
+          "evidence": "提供经典 Flash 游戏下载与在线游玩，如行政区狙击、地形拼图。"
+        },
+        {
+          "source": "https://developers.hg1.dpdns.org/",
+          "locator": "平台服务与功能 - GS 游戏与工具库",
+          "evidence": "提供基于 Flash 架构的复古小游戏（如中国行政区狙击、地形拼图）下载与在线游玩服务，同时提供运行环境工具。"
+        }
+      ],
+      "kind": "direct",
+      "status": "网站当前展示内容"
+    },
+    {
+      "id": 8,
+      "fact": "心理关怀页提供舒缓的呼吸引导动画，以及全国免费心理危机干预热线汇总",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/",
+          "locator": "核心功能 - 心理关怀",
+          "evidence": "提供舒缓的呼吸引导动画，以及全国免费心理危机干预热线汇总。"
+        }
+      ],
+      "kind": "direct",
+      "status": "网站首页当前展示内容"
+    },
+    {
+      "id": 9,
+      "fact": "账号系统基于 Supabase Auth，支持邮箱注册/登录，并提供基于 TOTP 算法的两步验证 (2FA)",
+      "sources": [
+        {
+          "source": "https://developers.hg1.dpdns.org/",
+          "locator": "平台服务与功能 - Account 安全认证",
+          "evidence": "统一身份验证中枢。基于 Supabase Auth 打造，支持邮箱注册/登录，并额外提供基于 TOTP 算法的两步验证 (2FA) 功能。"
+        }
+      ],
+      "kind": "direct",
+      "status": "开发者门户当前展示内容"
+    },
+    {
+      "id": 10,
+      "fact": "开发者门户提供平台架构说明、API 接口文档与底层技术支持",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/",
+          "locator": "核心功能 - Developer 开发者",
+          "evidence": "查看平台架构说明、API 接口文档与底层技术支持。"
+        }
+      ],
+      "kind": "direct",
+      "status": "网站首页当前展示内容"
+    },
+    {
+      "id": 11,
+      "fact": "提供 Android 离线安装包 APK，可离线使用，自动检查更新",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/",
+          "locator": "核心功能 - 下载 APK",
+          "evidence": "离线安装包，支持 Android 系统。可离线使用，自动检查更新。"
+        }
+      ],
+      "kind": "direct",
+      "status": "网站首页当前展示内容"
+    },
+    {
+      "id": 12,
+      "fact": "设有官方支援中心 (support.hg1.dpdns.org) 与更新日志页面，联系邮箱为 info@hg1.dpdns.org",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/",
+          "locator": "核心功能 - Support 支援、更新日志、页脚",
+          "evidence": "官方提供的支援中心。如果您在使用中遇到问题，请进入查看。 更新日志 联系我们：info@hg1.dpdns.org"
+        }
+      ],
+      "kind": "direct",
+      "status": "网站首页当前展示内容"
+    },
+    {
+      "id": 13,
+      "fact": "游戏中心页面写明：hg 已不再提供网页端 Flash 运行环境，网页内已移除所有可执行文件下载，本地游玩需使用开源社区维护的播放器（如 CefFlashBrowser）；中国行政区狙击游戏（156 KB）与中国地形区拼图（248 KB）仍以 SWF 格式提供下载",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/gs/",
+          "locator": "游戏下载中心页 - 兼容性与合规提示、游戏列表",
+          "evidence": "为配合相关法律法规，hg 已不再提供不受支持的网页端 Flash 运行环境。网页内已移除所有可执行文件下载。如需在本地游玩，请使用开源社区维护的播放器（如 CefFlashBrowser）。 中国行政区狙击游戏 156 KB · SWF 格式 下载 SWF；中国地形区拼图 248 KB · SWF 格式 下载 SWF"
+        }
+      ],
+      "kind": "direct",
+      "status": "游戏中心页面当前展示内容；与首页“在线游玩”的表述不一致，以游戏中心页面为准"
+    },
+    {
+      "id": 14,
+      "fact": "社区页面设有“发新帖”和“发起投票”入口，板块为全部、#闲聊、#求助、#分享，搜索框提示可搜索标题、正文或作者",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/community/",
+          "locator": "社区页顶部导航与搜索框（页面结构读取与截图）",
+          "evidence": "button \"发起投票\" button \"发新帖\" box \"public 全部\" box \"chat #闲聊\" box \"help #求助\" box \"lightbulb #分享\" textbox \"搜索标题、正文或作者...\""
+        }
+      ],
+      "kind": "direct",
+      "status": "社区页面当前展示的入口；未登录状态下帖子列表加载失败，未读取到帖子内容"
+    },
+    {
+      "id": 15,
+      "fact": "开发者门户说明：从实时通信到云端 AI，提供一系列开箱即用的接口与轻量级工具，用于搭建个人应用与娱乐中心",
+      "sources": [
+        {
+          "source": "https://developers.hg1.dpdns.org/",
+          "locator": "页首“基于 hg 生态构建”导语",
+          "evidence": "探索 hg 平台的各项服务。从实时通信到云端 AI，我们提供了一系列开箱即用的接口与轻量级工具，助你快速搭建个人应用与娱乐中心。"
+        }
+      ],
+      "kind": "direct",
+      "status": "开发者门户当前展示内容"
+    },
+    {
+      "id": 16,
+      "fact": "调用链示意：应用或聊天室经 Webhook/API 发起请求，由 Wasmer Edge 处理并调用云端大语言模型",
+      "sources": [
+        {
+          "source": "https://developers.hg1.dpdns.org/",
+          "locator": "hg AI 助手说明与开发者 API 接口地址",
+          "evidence": "底层通过 Wasmer Edge 实时处理并返回结果。 你可以在聊天室中通过 Webhook 或 API 直接调用 hg AI POST https://hgai-61677.wasmer.app/webhook"
+        }
+      ],
+      "kind": "inferred",
+      "status": "依据接口地址与说明文字整理的调用顺序示意",
+      "derivation": "接口地址部署在 wasmer.app 域名下，且说明写明请求由 Wasmer Edge 实时处理并调用云端 LLM，因此将调用链画为：调用方 → Webhook/API → Wasmer Edge → 云端大语言模型。页面未给出各环节之间的精确时序。"
+    },
+    {
+      "id": 17,
+      "fact": "心理关怀页面列出四组热线并说明“以下热线都是免费的、保密的，随时可以打”：全国心理援助热线 12356（24 小时、国家卫健委统一热线、手机直接拨打可接通本地）；希望24热线 400-161-9995（24 小时，按 1 抗疫专线、按 2 学生专线、按 3 抑郁专线、按 4 生命专线）；北京心理危机研究与干预中心 010-82951332（24 小时，手机用户拨打）；12355 青少年服务台（共青团，免费专业保密，心理与法律咨询）",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/care/",
+          "locator": "如果你需要专业帮助 - 热线列表",
+          "evidence": "以下热线都是免费的、保密的，随时可以打 全国心理援助热线 12356 24小时 · 国家卫健委统一热线 · 手机直接拨打即可接通本地 希望24热线（生命教育与危机干预）400-161-9995 24小时 · 按1抗疫专线，按2学生专线，按3抑郁专线，按4生命专线 北京心理危机研究与干预中心 010-82951332 24小时 · 手机用户拨打 12355 青少年服务台 12355 共青团 · 免费专业保密 · 心理与法律咨询"
+        }
+      ],
+      "kind": "direct",
+      "status": "心理关怀页面当前展示内容"
+    },
+    {
+      "id": 18,
+      "fact": "心理关怀页面的主文案为“你在这里是安全的”“无论你现在感受到什么，都是真实的，也都值得被认真对待”“你不需要一个人扛着”，并用“你现在的感受是真实的”“难过不是软弱”“今天只做到呼吸，也很好”“慢慢来，不用急着好起来”等短句反复陪衬",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/care/",
+          "locator": "页面首屏与短句轮播",
+          "evidence": "你现在的感受是真实的 你已经撑过很多很难的时刻 累的时候可以停下来 你不需要证明什么 难过不是软弱 今天只做到呼吸，也很好 你不是负担 慢慢来，不用急着好起来 … 你在这里是安全的 无论你现在感受到什么，都是真实的，也都值得被认真对待。 你不需要一个人扛着。"
+        }
+      ],
+      "kind": "direct",
+      "status": "心理关怀页面当前展示内容"
+    },
+    {
+      "id": 19,
+      "fact": "支援中心（support.hg1.dpdns.org）把自助文档分为 hg 账号、安全与 2FA、聊天室系统、网络与技术、社区规范、隐私政策、服务条款七类，并说明未覆盖的 Bug 或需人工协助时可提交工单或直接发邮件联系",
+      "sources": [
+        {
+          "source": "https://support.hg1.dpdns.org/",
+          "locator": "用户中心页面 - 帮助分类与底部说明",
+          "evidence": "应如何寻求帮助？ 请描述您遇到的问题 hg 账号 / 安全与 2FA / 聊天室系统 / 网络与技术 / 社区规范 / 隐私政策 / 服务条款 / 邮件联系 还是没有解决您的问题？ 如果您遇到了上述指南中未包含的 Bug 或需要人工协助，可以提交工单，或直接发邮件联系我们。我们会尽快回复。"
+        }
+      ],
+      "kind": "direct",
+      "status": "支援中心页面当前展示内容"
+    },
+    {
+      "id": 20,
+      "fact": "更新日志记录从 v1.0.0（2026-09-12 网站上线）到 v1.6.2（2026-12-06）的版本变化，共 33 条版本记录",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/updates/",
+          "locator": "更新日志全量条目",
+          "evidence": "2026-12-6 v1.6.2 … 2026-09-12 v1.0.0 网站上线"
+        }
+      ],
+      "kind": "calculated",
+      "status": "按页面条目统计",
+      "derivation": "逐条统计更新日志中的日期条目：v1.0.0 至 v1.0.4 共 5 条、v1.1.0–v1.1.1 共 2 条、v1.2.0–v1.2.4 共 5 条、v1.3.0–v1.3.4 共 5 条（v1.3.4 出现 10-10、10-11 两次）、v1.4.0–v1.4.6 共 7 条、v1.5.0–v1.5.3 共 4 条、v1.6.0–v1.6.2 共 3 条，合计 33 条；首条 2026-09-12、末条 2026-12-06。"
+    },
+    {
+      "id": 21,
+      "fact": "聊天室 AI 的模型迭代：2026-09-22 上线 qwen2.5-0.5b 并在输入框输入 hi hg 召唤；2026-09-23 升级为 qwen2.5-7b，性能提升约 14 倍，同时新增 AI 状态提示（可用/不可用/错误/未知）；2026-09-24 改用 ChatGPT-5.4 Nano，回答速度提升约 10 倍；2026-10-03 增加多模态模型 zimage，唤醒词扩展为 hi hg、hello hg、hi mj、hello mj",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/updates/",
+          "locator": "v1.3.0 / v1.3.1 / v1.3.2 / v1.3.3 条目",
+          "evidence": "2026-09-22 v1.3.0 公共聊天室接入AI，在聊天栏输入'hi hg'+你想说的内容即可召唤AI（AI模型为qwen2.5-0.5b） 2026-09-23 v1.3.1 本次选择了qwen2.5-7b，性能提升约14倍 … 新增AI状态提示（可用/不可用/错误/未知） 2026-09-24 v1.3.2 本次使用了ChatGPT-5.4 Nano … 回答速度提升约 10 倍 2026-10-3 v1.3.3 本次增加了一个多模态模型，型号为zimage … 增加了唤醒词数量：hi hg，hello hg，hi mj，hello mj均可唤醒ai"
+        }
+      ],
+      "kind": "direct",
+      "status": "更新日志记录的历史变化"
+    },
+    {
+      "id": 22,
+      "fact": "社区能力按更新日志逐步补齐：2026-11-15（v1.5.1）新增投票、点赞、回复，社区可以发图片；2026-11-21（v1.5.2）支持自定义上传头像；2026-12-04（v1.6.0）社区可上传多种类型文件，包括 png、jpg、svg、exe、txt、html",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/updates/",
+          "locator": "v1.5.1 / v1.5.2 / v1.6.0 条目",
+          "evidence": "2026-11-15 v1.5.1 社区新增投票 社区新增点赞 社区新增回复 社区可以发图片了 2026-11-21 v1.5.2 支持自定义上传头像 2026-12-4 v1.6.0 社区现可以上传多种类型的文件，包括但不限于png,jpg,svg,exe,txt,html"
+        }
+      ],
+      "kind": "direct",
+      "status": "更新日志记录的历史变化"
+    },
+    {
+      "id": 23,
+      "fact": "安全相关功能的时间点：2026-10-11（v1.3.4）新增 2FA；2026-11-08（v1.5.0）上线修改密码与安全防护功能、全面翻新用户界面、优化网络架构使国内访问速度大幅提升；2026-12-04（v1.6.0）新增安全界面",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/updates/",
+          "locator": "v1.3.4 / v1.5.0 / v1.6.0 条目",
+          "evidence": "2026-10-11 v1.3.4 新增2FA，该功能旨在更安全的登录账户 2026-11-8 v1.5.0 全面翻新“用户”界面 优化网络架构，国内访问速度大幅提升 上线全新修改密码与安全防护功能 2026-12-4 v1.6.0 新增安全界面"
+        }
+      ],
+      "kind": "direct",
+      "status": "更新日志记录的历史变化"
+    },
+    {
+      "id": 24,
+      "fact": "2026-11-23（v1.5.3）添加 Android 安装包，支持离线缓存，与网页端完全一样，更新日志称后续有可能会推出 iOS 及 Windows 的安装包",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/updates/",
+          "locator": "v1.5.3 条目",
+          "evidence": "2026-11-23 v1.5.3 添加Android安装包，支持离线缓存，与网页端完全一样，后续有可能会推出IOS及Windows的安装包"
+        }
+      ],
+      "kind": "direct",
+      "status": "更新日志记录，iOS/Windows 版本为可能推出的计划，尚未发布"
+    },
+    {
+      "id": 25,
+      "fact": "聊天室在 2026-09-17（v1.0.4）增加了封禁功能",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/updates/",
+          "locator": "v1.0.4 条目",
+          "evidence": "2026-09-17 v1.0.4 增加了聊天室封禁功能"
+        }
+      ],
+      "kind": "direct",
+      "status": "更新日志记录的历史变化"
+    },
+    {
+      "id": 26,
+      "fact": "游戏中心的列表首项为“Flash 本地播放器（已停用）”4.03 MB、ZIP 格式，并标注为配合相关法律法规不再提供下载",
+      "sources": [
+        {
+          "source": "https://hg1.dpdns.org/gs/",
+          "locator": "游戏列表首项",
+          "evidence": "Flash 本地播放器（已停用） 4.03 MB · ZIP 格式 为配合相关法律法规，不再提供下载"
+        }
+      ],
+      "kind": "direct",
+      "status": "游戏中心页面当前展示内容"
+    }
+  ],
+  "gaps": [
+    "未获取到网站注册用户数、帖子量、消息量等运营数据，PPT 中不展示任何规模类数字。",
+    "未取得独立的官方 Logo 图片文件，正文页未放置 Logo。",
+    "网站整体配色规范未知，PPT 配色依据首页截图取色，属于设计推断。"
+  ]
+}

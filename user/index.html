@@ -10,6 +10,7 @@
   .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; }
 </style>
 <script src="/config.js"></script>
+<script src="/avatar-crop.js"></script>
 <script src="/notif.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -118,6 +119,8 @@
 
     let isAdmin = false;
     let profileData = null;
+    let pendingAvatarFile = null;   // 已裁剪、待保存的头像文件
+    let pendingAvatarUrl = "";      // 上述头像的本地预览地址
 
     async function init() {
         if (!profileUserId) {
@@ -345,6 +348,13 @@
             bioEl.textContent = profileData.bio || '这个人很懒，什么都没有留下。';
             document.getElementById('profileAvatar').style.cursor = 'default';
             document.getElementById('profileAvatar').onclick = null;
+            // 退出编辑时丢弃未保存的头像选择，恢复原头像
+            if (pendingAvatarFile || pendingAvatarUrl) {
+                pendingAvatarFile = null;
+                if (pendingAvatarUrl) { URL.revokeObjectURL(pendingAvatarUrl); pendingAvatarUrl = ''; }
+                document.getElementById('avatarInput').value = '';
+                previewOriginalAvatar();
+            }
         }
     }
 
@@ -362,13 +372,15 @@
         if (newBio !== '') updateBody.bio = newBio;
 
         try {
-            // 先上传头像（如果有）
-            const avatarFile = document.getElementById('avatarInput').files[0];
+            // 先上传头像（如有裁剪好的待保存文件）
+            const avatarFile = pendingAvatarFile;
             if (avatarFile) {
                 const fileName = `avatars/${myUserId}/${Date.now()}_${avatarFile.name}`;
                 const { error } = await db.storage.from('community').upload(fileName, avatarFile, { upsert: true });
                 if (!error) {
                     updateBody.avatar_url = `${SUPABASE_URL}/storage/v1/object/public/community/${fileName}`;
+                    // 上传成功后清空待保存状态，避免重复上传
+                    pendingAvatarFile = null;
                 }
             }
 
@@ -379,6 +391,9 @@
             });
 
             if (res.ok) {
+                // 旧预览地址等新头像渲染完成后再释放
+                const stalePreviewUrl = pendingAvatarUrl;
+                pendingAvatarUrl = '';
                 toggleEditMode();
                 // 重新加载资料
                 const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}&select=*`, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } });
@@ -387,6 +402,8 @@
                     profileData = d[0];
                     renderProfile(profileData);
                 }
+                document.getElementById('avatarInput').value = '';
+                if (stalePreviewUrl) URL.revokeObjectURL(stalePreviewUrl);
                 alert('资料已更新');
             } else {
                 const errText = await res.text();
@@ -398,14 +415,55 @@
         }
     };
 
-    // 头像选择后直接预览（可选，保存时上传）
-    document.getElementById('avatarInput').onchange = function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
+    // 只重绘头像区，不碰编辑中的昵称/简介输入框
+    function previewOriginalAvatar() {
         const avatarEl = document.getElementById('profileAvatar');
-        avatarEl.innerHTML = `<img src="${url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
-    };
+        if (profileData && profileData.avatar_url) {
+            avatarEl.textContent = '';
+            const img = document.createElement('img');
+            img.src = profileData.avatar_url;
+            img.alt = '';
+            img.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover;';
+            avatarEl.appendChild(img);
+        } else {
+            avatarEl.textContent = ((profileData && profileData.username) || 'U').charAt(0).toUpperCase();
+        }
+    }
+
+    function previewAvatar(url) {
+        const avatarEl = document.getElementById('profileAvatar');
+        avatarEl.textContent = '';
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = '';
+        img.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover;';
+        avatarEl.appendChild(img);
+    }
+
+    // 头像：先裁剪压缩，再本地预览，点「保存」时上传
+    document.getElementById('avatarInput').addEventListener('change', async function(e) {
+        const input = e.target;
+        const file = input.files && input.files[0];
+        if (!file) return;
+        try {
+            if (!window.AvatarCrop) throw new Error('头像裁剪模块加载失败，请刷新页面重试。');
+            const cropped = await AvatarCrop.open(file, { size: 512, quality: 0.85 });
+            input.value = '';
+            if (!cropped) {
+                // 取消裁剪：恢复此前已选头像的预览，否则恢复原头像
+                if (pendingAvatarFile && pendingAvatarUrl) previewAvatar(pendingAvatarUrl);
+                else previewOriginalAvatar();
+                return;
+            }
+            pendingAvatarFile = cropped;
+            if (pendingAvatarUrl) URL.revokeObjectURL(pendingAvatarUrl);
+            pendingAvatarUrl = URL.createObjectURL(cropped);
+            previewAvatar(pendingAvatarUrl);
+        } catch (err) {
+            input.value = '';
+            alert('头像处理失败：' + (err && err.message ? err.message : '请重试'));
+        }
+    });
 
     init();
 </script>

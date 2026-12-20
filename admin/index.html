@@ -10,7 +10,7 @@
   .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; }
 </style>
 <script src="/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="supabaseSdk" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root { --bg:#F8F9FA; --sidebar:#FFFFFF; --surface:#FFFFFF; --text:#1F1F1F; --text-sub:#444746; --outline:#C4C7C5; --primary:#0b57d0; --on-primary:#FFFFFF; --error:#B3261E; --success:#188038; --primary-container:#d3e3fd; }
   @media(prefers-color-scheme:dark){ :root{ --bg:#131314; --sidebar:#1E1F20; --surface:#282A2C; --text:#E3E3E3; --text-sub:#C4C7C5; --outline:#444746; --primary:#A8C7FA; --primary-container:#0842A0; } }
@@ -212,40 +212,41 @@
   </div>
 </div>
 
-<script>
+<script id="adminApp">
     let SUPABASE_URL = '', SUPABASE_KEY = '', db = null;
-    try {
-        SUPABASE_URL = CONFIG.SUPABASE_URL;
-        SUPABASE_KEY = CONFIG.SUPABASE_KEY;
-        const { createClient } = supabase;
-        db = createClient(SUPABASE_URL, SUPABASE_KEY, {
-            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
-        });
-    } catch (e) {
-        console.warn('Admin init fallback:', e);
-    }
+    function initAdmin() {
+        try {
+            SUPABASE_URL = CONFIG.SUPABASE_URL;
+            SUPABASE_KEY = CONFIG.SUPABASE_KEY;
+            const { createClient } = supabase;
+            db = createClient(SUPABASE_URL, SUPABASE_KEY, {
+                auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
+            });
+        } catch (e) {
+            console.warn('Admin init fallback:', e);
+        }
 
-    let confirmResolve = null;
+        let confirmResolve = null;
 
-    function toast(msg, isError) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.style.background = isError ? 'var(--error)' : 'var(--surface)';
-        t.style.color = isError ? '#fff' : 'var(--text)';
-        t.style.display = 'block';
-        setTimeout(() => t.style.display = 'none', 3000);
-    }
+        function toast(msg, isError) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.background = isError ? 'var(--error)' : 'var(--surface)';
+            t.style.color = isError ? '#fff' : 'var(--text)';
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 3000);
+        }
 
-    function showConfirm(title, msg) {
-        return new Promise(resolve => {
-            confirmResolve = resolve;
-            document.getElementById('confirmTitle').textContent = title;
-            document.getElementById('confirmMsg').textContent = msg;
-            document.getElementById('confirmModal').classList.add('active');
-        });
-    }
-    document.getElementById('confirmCancel').onclick = () => { confirmResolve(false); document.getElementById('confirmModal').classList.remove('active'); };
-    document.getElementById('confirmOk').onclick = () => { confirmResolve(true); document.getElementById('confirmModal').classList.remove('active'); };
+        function showConfirm(title, msg) {
+            return new Promise(resolve => {
+                confirmResolve = resolve;
+                document.getElementById('confirmTitle').textContent = title;
+                document.getElementById('confirmMsg').textContent = msg;
+                document.getElementById('confirmModal').classList.add('active');
+            });
+        }
+        document.getElementById('confirmCancel').onclick = () => { confirmResolve(false); document.getElementById('confirmModal').classList.remove('active'); };
+        document.getElementById('confirmOk').onclick = () => { confirmResolve(true); document.getElementById('confirmModal').classList.remove('active'); };
 
     // 登录按钮：独立绑定，不依赖上面的 db 初始化
     document.getElementById('adminLoginBtn').addEventListener('click', async () => {
@@ -640,7 +641,32 @@
         } catch (e) {}
     }
 
-    (async () => {
+    // 等待 Supabase SDK 加载完成后再启动
+    async function bootstrap() {
+        if (!db) {
+            await new Promise(resolve => {
+                const sdk = document.getElementById('supabaseSdk');
+                if (sdk && (sdk.readyState === 'complete' || sdk.readyState === 'loaded')) {
+                    SUPABASE_URL = CONFIG.SUPABASE_URL;
+                    SUPABASE_KEY = CONFIG.SUPABASE_KEY;
+                    const { createClient } = supabase;
+                    db = createClient(SUPABASE_URL, SUPABASE_KEY, {
+                        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
+                    });
+                    resolve();
+                } else {
+                    document.getElementById('supabaseSdk').onload = () => {
+                        SUPABASE_URL = CONFIG.SUPABASE_URL;
+                        SUPABASE_KEY = CONFIG.SUPABASE_KEY;
+                        const { createClient } = supabase;
+                        db = createClient(SUPABASE_URL, SUPABASE_KEY, {
+                            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
+                        });
+                        resolve();
+                    };
+                }
+            });
+        }
         const { data: { session } } = await db.auth.getSession();
         if (session) {
             const { data: profile } = await db.from('profiles').select('username, is_admin').eq('id', session.user.id).maybeSingle();
@@ -652,7 +678,8 @@
                 return;
             }
         }
-    })();
+    }
+    bootstrap();
 </script>
 </body>
 </html>

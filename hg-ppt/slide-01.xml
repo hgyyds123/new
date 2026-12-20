@@ -1,0 +1,65 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <shape type="text" topLeftX="64" topLeftY="88" width="440" height="30">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(168,199,250)" wrap="false">
+        <p>个人平台 · hg1.dpdns.org</p>
+      </content>
+    </shape>
+    <!-- citation: [1] -->
+    <shape type="text" topLeftX="60" topLeftY="128" width="460" height="96">
+      <content textType="title" fontSize="64" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>你好，世界。</p>
+      </content>
+    </shape>
+    <!-- citation: [1] -->
+    <shape type="text" topLeftX="64" topLeftY="246" width="400" height="100">
+      <content textType="body" fontSize="20" lineSpacing="multiple:2" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>这是我的个人平台，集成了实时聊天、社区分享与复古游戏。</p>
+      </content>
+    </shape>
+    <!-- citation: [1] -->
+    <shape type="slides-full-round-rect" topLeftX="64" topLeftY="374" width="118" height="44">
+      <fill>
+        <fillColor color="rgb(8,66,160)"/>
+      </fill>
+      <content textType="body" fontSize="18" fontFamily="微软雅黑" color="rgb(211,227,253)" textAlign="center" verticalAlign="middle">
+        <p>实时聊天</p>
+      </content>
+    </shape>
+    <shape type="slides-full-round-rect" topLeftX="196" topLeftY="374" width="118" height="44">
+      <fill>
+        <fillColor color="rgb(8,66,160)"/>
+      </fill>
+      <content textType="body" fontSize="18" fontFamily="微软雅黑" color="rgb(211,227,253)" textAlign="center" verticalAlign="middle">
+        <p>社区分享</p>
+      </content>
+    </shape>
+    <shape type="slides-full-round-rect" topLeftX="328" topLeftY="374" width="118" height="44">
+      <fill>
+        <fillColor color="rgb(8,66,160)"/>
+      </fill>
+      <content textType="body" fontSize="18" fontFamily="微软雅黑" color="rgb(211,227,253)" textAlign="center" verticalAlign="middle">
+        <p>复古游戏</p>
+      </content>
+    </shape>
+    <!-- citation: [1] -->
+    <img src="Xkx8bqqjxohkvrxMIONcctbmnLh" topLeftX="484" topLeftY="108" width="428" height="312">
+      <crop type="rect" presetHandlers="18"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [1] -->
+      <p>这是 hg 个人平台的首页，开场白是“你好，世界”。</p>
+      <!-- citation: [1] -->
+      <p>它把实时聊天、社区分享和复古游戏放在了同一个站点里。</p>
+      <p>接下来按功能模块逐一介绍这个平台。</p>
+    </content>
+  </note>
+</slide>

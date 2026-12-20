@@ -1,0 +1,203 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [1][12] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>从聊天、社区到游戏，功能都挂在同一个域名下</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="56" topLeftY="128" width="204" height="174" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Communicate/comment.svg" topLeftX="76" topLeftY="148" width="28" height="28">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <shape type="text" topLeftX="74" topLeftY="188" width="180" height="30">
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>Talkroom 聊天室</p>
+      </content>
+    </shape>
+    <!-- citation: [2] -->
+    <shape type="text" topLeftX="70" topLeftY="224" width="184" height="68">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>公聊、私聊、在线状态与 AI 助手</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="276" topLeftY="128" width="204" height="174" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Peoples/peoples.svg" topLeftX="296" topLeftY="148" width="28" height="28">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <shape type="text" topLeftX="294" topLeftY="188" width="180" height="30">
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>Community 社区</p>
+      </content>
+    </shape>
+    <!-- citation: [6] -->
+    <shape type="text" topLeftX="290" topLeftY="224" width="184" height="68">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>异步发帖讨论，支持长文、点赞与评论</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="496" topLeftY="128" width="204" height="174" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Game/game.svg" topLeftX="516" topLeftY="148" width="28" height="28">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <shape type="text" topLeftX="514" topLeftY="188" width="180" height="30">
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>GS 游戏与工具</p>
+      </content>
+    </shape>
+    <!-- citation: [13] -->
+    <shape type="text" topLeftX="510" topLeftY="224" width="184" height="68">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>经典 Flash 小游戏，提供 SWF 下载</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="716" topLeftY="128" width="204" height="174" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Health/heart.svg" topLeftX="736" topLeftY="148" width="28" height="28">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <shape type="text" topLeftX="734" topLeftY="188" width="180" height="30">
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>心理关怀</p>
+      </content>
+    </shape>
+    <!-- citation: [8] -->
+    <shape type="text" topLeftX="730" topLeftY="224" width="184" height="68">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>呼吸引导动画与心理援助热线汇总</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="56" topLeftY="318" width="204" height="174" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Edit/code.svg" topLeftX="76" topLeftY="338" width="28" height="28">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <shape type="text" topLeftX="74" topLeftY="378" width="180" height="30">
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>Developer 开发者</p>
+      </content>
+    </shape>
+    <!-- citation: [10] -->
+    <shape type="text" topLeftX="70" topLeftY="414" width="184" height="68">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>平台架构说明与 API 接口文档</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="276" topLeftY="318" width="204" height="174" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Safe/protect.svg" topLeftX="296" topLeftY="338" width="28" height="28">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <shape type="text" topLeftX="294" topLeftY="378" width="180" height="30">
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>Account 安全设置</p>
+      </content>
+    </shape>
+    <!-- citation: [9] -->
+    <shape type="text" topLeftX="290" topLeftY="414" width="184" height="68">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>账号管理，支持两步验证 (2FA)</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="496" topLeftY="318" width="204" height="174" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Health/love-and-help.svg" topLeftX="516" topLeftY="338" width="28" height="28">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <shape type="text" topLeftX="514" topLeftY="378" width="180" height="30">
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>Support 支援</p>
+      </content>
+    </shape>
+    <!-- citation: [12] -->
+    <shape type="text" topLeftX="510" topLeftY="414" width="184" height="68">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>官方支援中心，使用问题在此查看</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="716" topLeftY="318" width="204" height="174" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Brand/android.svg" topLeftX="736" topLeftY="338" width="28" height="28">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <shape type="text" topLeftX="734" topLeftY="378" width="180" height="30">
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>下载 APK</p>
+      </content>
+    </shape>
+    <!-- citation: [11] -->
+    <shape type="text" topLeftX="730" topLeftY="414" width="184" height="68">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>Android 离线安装包，自动检查更新</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [1] -->
+      <p>hg 的首页把平台的功能分成了几个入口。</p>
+      <!-- citation: [2][6][13][8] -->
+      <p>面向使用者的主要是聊天室、社区、游戏中心和心理健康页面。</p>
+      <!-- citation: [9][10][11][12] -->
+      <p>其余入口负责账号安全、开发者文档、支援中心和安卓安装包。</p>
+      <p>下面几页分别展开介绍。</p>
+    </content>
+  </note>
+</slide>

@@ -135,6 +135,19 @@
         .context-item { padding: 10px 16px; border-radius: 4px; font-size: 14px; color: var(--error); font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; }
         .context-item:hover { background: rgba(179, 38, 30, 0.1); }
 
+        /* 分页：加载更多 */
+        .load-more-wrap { width: 100%; max-width: 700px; display: none; justify-content: center; padding: 4px 0 32px; }
+        .load-more-btn { border: 1px solid var(--outline-variant); background: var(--surface); color: var(--text-main); border-radius: 9999px; padding: 10px 24px; font-size: 14px; font-family: inherit; cursor: pointer; }
+        .load-more-btn:hover { background: var(--surface-variant); }
+        .load-more-btn:disabled { opacity: 0.6; cursor: default; }
+
+        /* 作者本人：发布后 2 分钟内可编辑/删除 */
+        .owner-actions { display: flex; align-items: center; gap: 8px; padding: 0 20px 12px; }
+        .owner-hint { font-size: 11px; color: var(--text-sub); margin-right: auto; }
+        .owner-btn { border: 1px solid var(--outline-variant); background: transparent; color: var(--primary); border-radius: 9999px; padding: 4px 12px; font-size: 12px; font-family: inherit; cursor: pointer; }
+        .owner-btn:hover { background: var(--surface-variant); }
+        .owner-btn.danger { color: var(--error); }
+
         /* ===== 移动端适配（≤768px：侧栏变顶部横向频道条，顶栏收紧不折行） ===== */
         @media (max-width: 768px) {
             .top-bar { height: 56px; padding: 0 12px; }
@@ -205,6 +218,9 @@
                 <button class="search-clear" id="searchClear" aria-label="清空搜索"><span class="material-symbols-outlined">close</span></button>
             </div>
             <div class="post-list" id="postList"></div>
+            <div class="load-more-wrap" id="loadMoreWrap">
+                <button class="load-more-btn" id="loadMoreBtn" type="button">加载更多</button>
+            </div>
         </main>
     </div>
 
@@ -247,6 +263,20 @@
         </div>
     </div>
 
+    <!-- 编辑弹窗（仅作者本人、发布后 2 分钟内） -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-card">
+            <h2 id="editHeading">编辑帖子</h2>
+            <input type="text" class="modal-input" id="editTitle" placeholder="标题" maxlength="50">
+            <textarea class="modal-textarea" id="editContent" placeholder="正文内容..." maxlength="2000" rows="4"></textarea>
+            <p class="owner-hint" id="editHint" style="margin-bottom: 12px;">仅发布后 2 分钟内可编辑</p>
+            <div class="modal-actions">
+                <button class="btn-text" id="cancelEdit">取消</button>
+                <button class="btn-filled" id="submitEdit">保存</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const SUPABASE_URL = "https://hgai-61677.wasmer.app/proxy"; 
         const SUPABASE_KEY = "sb_publishable__aIeUQuHcERXr2KUj6KQuA_UkCYMw8p";
@@ -259,6 +289,19 @@
         let currentUser = null;
         let avatarMap = {};
         let adminIds = new Set(); // 蓝V认证：所有管理员的 auth UUID 集合
+
+        const AUTH_HEADERS = { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` };
+
+        // ===== 分页：每张表每次最多拉 50 条 =====
+        const PAGE_SIZE = 50;
+        let postsOffset = 0;
+        let votesOffset = 0;
+        let hasMore = false;
+        let loadToken = 0;
+        let renderedKeys = new Set(); // "post:<id>" / "vote:<id>"，防止分页偏移导致重复渲染
+
+        // 作者本人可编辑/删除的时间窗口：2 分钟
+        const SELF_EDIT_WINDOW = 2 * 60 * 1000;
 
         window.addEventListener('DOMContentLoaded', async () => {
             const userId = localStorage.getItem("hg_user_id");
@@ -355,30 +398,54 @@
             document.body.classList.remove('nav-collapsed');
         });
 
-        async function loadContent() {
+        async function loadContent(reset = true) {
             const list = document.getElementById("postList");
-            list.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-sub);">加载中...</div>';
+            const token = ++loadToken;
+
+            if (reset) {
+                postsOffset = 0;
+                votesOffset = 0;
+                renderedKeys = new Set();
+                list.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-sub);">加载中...</div>';
+                document.getElementById('loadMoreWrap').style.display = 'none';
+            } else {
+                const btn = document.getElementById('loadMoreBtn');
+                btn.disabled = true;
+                btn.textContent = '加载中...';
+            }
 
             try {
-                let postUrl = `${SUPABASE_URL}/rest/v1/posts?order=created_at.desc`;
-                let voteUrl = `${SUPABASE_URL}/rest/v1/votes?order=created_at.desc`;
+                let postUrl = `${SUPABASE_URL}/rest/v1/posts?order=created_at.desc&limit=${PAGE_SIZE}&offset=${postsOffset}`;
+                let voteUrl = `${SUPABASE_URL}/rest/v1/votes?order=created_at.desc&limit=${PAGE_SIZE}&offset=${votesOffset}`;
                 
                 if (currentCategory !== "全部") {
                     postUrl += `&category=eq.${encodeURIComponent(currentCategory)}`;
                     voteUrl += `&category=eq.${encodeURIComponent(currentCategory)}`;
                 }
 
-                const [postsRes, votesRes, commentsRes] = await Promise.all([
-                    fetch(postUrl, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } }),
-                    fetch(voteUrl, { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` } }),
-                    fetch(`${SUPABASE_URL}/rest/v1/comments?order=created_at.asc`, {
-                        headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                    })
+                // 搜索交给服务端，避免只搜到"当前页已加载"的部分
+                if (currentSearch) {
+                    const kw = encodeURIComponent('*' + currentSearch.replace(/[,()*]/g, ' ') + '*');
+                    postUrl += `&or=(title.ilike.${kw},content.ilike.${kw},author_name.ilike.${kw})`;
+                    voteUrl += `&or=(title.ilike.${kw},username.ilike.${kw})`;
+                }
+
+                const [postsRes, votesRes] = await Promise.all([
+                    fetch(postUrl, { headers: AUTH_HEADERS }),
+                    fetch(voteUrl, { headers: AUTH_HEADERS })
                 ]);
 
                 const posts = await postsRes.json();
                 const votes = await votesRes.json();
-                const allComments = await commentsRes.json();
+                if (!postsRes.ok || !votesRes.ok) {
+                    throw new Error(`HTTP ${postsRes.status}/${votesRes.status}`);
+                }
+
+                const pagePosts = Array.isArray(posts) ? posts : [];
+                const pageVotes = Array.isArray(votes) ? votes : [];
+                postsOffset += pagePosts.length;
+                votesOffset += pageVotes.length;
+                hasMore = pagePosts.length === PAGE_SIZE || pageVotes.length === PAGE_SIZE;
 
                 // 预拉取所有用户头像，避免 join 导致 400
                 avatarMap = {};
@@ -416,33 +483,73 @@
                     return new Date(b.data.created_at) - new Date(a.data.created_at);
                 });
 
-                // 搜索过滤：匹配标题/正文/作者名（不区分大小写）
-                if (currentSearch) {
-                    const kw = currentSearch.toLowerCase();
-                    mixed = mixed.filter(item => {
-                        const d = item.data;
-                        const hay = `${d.title || ''} ${d.content || ''} ${d.author_name || d.username || ''}`.toLowerCase();
-                        return hay.includes(kw);
-                    });
-                }
+                // 去重：分页期间若有新内容插入，offset 会漂移
+                const fresh = mixed.filter(item => {
+                    const key = `${item.type}:${item.data.id}`;
+                    if (renderedKeys.has(key)) return false;
+                    renderedKeys.add(key);
+                    return true;
+                });
 
-                list.innerHTML = "";
-                if (mixed.length === 0) {
-                    list.innerHTML = currentSearch
-                        ? `<div style="text-align:center; padding:40px; color:var(--text-sub);">未找到与「${escapeHtml(currentSearch)}」相关的内容</div>`
-                        : '<div style="text-align:center; padding:40px; color:var(--text-sub);">暂无内容</div>';
-                    return;
-                }
+                // 评论只取当前页涉及的帖子/投票
+                const comments = await fetchCommentsFor(fresh.map(i => i.data.id));
+                if (token !== loadToken) return; // 已被更新的请求取代
 
-                mixed.forEach(item => {
-                    const itemComments = Array.isArray(allComments) ? allComments.filter(c => String(c.post_id) === String(item.data.id)) : [];
+                if (reset) list.innerHTML = "";
+
+                fresh.forEach(item => {
+                    const itemComments = comments.filter(c => String(c.post_id) === String(item.data.id));
                     renderItem(item, itemComments, list);
                 });
+
+                if (fresh.length === 0) {
+                    if (reset) {
+                        list.innerHTML = currentSearch
+                            ? `<div style="text-align:center; padding:40px; color:var(--text-sub);">未找到与「${escapeHtml(currentSearch)}」相关的内容</div>`
+                            : '<div style="text-align:center; padding:40px; color:var(--text-sub);">暂无内容</div>';
+                    } else {
+                        hasMore = false;
+                    }
+                }
+                updateLoadMore();
             } catch (e) {
+                if (token !== loadToken) return;
                 console.error('loadContent error:', e);
-                list.innerHTML = '<div style="text-align:center; padding:40px; color:var(--error);">加载失败</div>';
+                const btn = document.getElementById('loadMoreBtn');
+                btn.disabled = false;
+                btn.textContent = '加载更多';
+                if (reset) {
+                    list.innerHTML = '<div style="text-align:center; padding:40px; color:var(--error);">加载失败</div>';
+                } else {
+                    alert('加载更多失败，请稍后重试');
+                }
             }
         }
+
+        // 评论按 post_id 分批查询（每批 20 个 id，控制 URL 长度）
+        async function fetchCommentsFor(ids) {
+            const uniq = [...new Set((ids || []).filter(Boolean))];
+            if (uniq.length === 0) return [];
+            const chunks = [];
+            for (let i = 0; i < uniq.length; i += 20) chunks.push(uniq.slice(i, i + 20));
+            const results = await Promise.all(chunks.map(chunk => {
+                const filter = chunk.map(id => `"${id}"`).join(',');
+                return fetch(`${SUPABASE_URL}/rest/v1/comments?post_id=in.(${filter})&order=created_at.asc`, { headers: AUTH_HEADERS })
+                    .then(r => (r.ok ? r.json() : []))
+                    .catch(() => []);
+            }));
+            return results.flat().filter(Boolean);
+        }
+
+        function updateLoadMore() {
+            const wrap = document.getElementById('loadMoreWrap');
+            const btn = document.getElementById('loadMoreBtn');
+            wrap.style.display = hasMore ? 'flex' : 'none';
+            btn.disabled = false;
+            btn.textContent = '加载更多';
+        }
+
+        document.getElementById('loadMoreBtn').onclick = () => loadContent(false);
 
         function renderItem(item, comments, list) {
             const data = item.data;
@@ -475,7 +582,7 @@
                         <div class="post-meta">${data.is_pinned ? '<span class="pin-tag">[置顶]</span>' : ''}<span>${nameHtml(data.author_id, data.author_name, postAvatar)}</span><span>· ${timeAgo(data.created_at)}</span><span style="margin-left:12px;"><span class="meta-ic material-symbols-outlined">chat_bubble</span>${comments.length}</span><span style="color:var(--error); margin-left:auto;">${likes.length} 赞</span></div>
                         <div class="post-title">${escapeHtml(data.title)}</div>
                         <div class="post-preview">${renderRichText(data.content)}</div>
-                        ${data.image_url ? `<img class="post-img" src="${escapeHtml(data.image_url)}" loading="eager" alt="">` : ''}
+                        ${data.image_url ? `<img class="post-img" src="${escapeHtml(data.image_url)}" loading="lazy" decoding="async" alt="">` : ''}
                         ${data.file_url ? `<div class="post-file" style="margin-top:8px;padding:8px 12px;background:var(--surface-variant);border-radius:8px;display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined" style="font-size:20px;">insert_drive_file</span><a href="/security/warn/index.html?url=${encodeURIComponent(data.file_url)}&type=${encodeURIComponent(data.file_url.split('.').pop().toLowerCase())}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(data.file_name || '附件')}</a></div>` : ''}
                     </div>
                 `;
@@ -545,6 +652,42 @@
             div.innerHTML = html + commentsHtml;
             list.appendChild(div);
 
+            // 作者本人：发布后 2 分钟内可编辑/删除
+            if (selfCanEdit(item)) {
+                const bar = document.createElement('div');
+                bar.className = 'owner-actions';
+                bar.innerHTML = `
+                    <span class="owner-hint">发布后 2 分钟内可修改</span>
+                    <button class="owner-btn" type="button" data-act="edit">编辑</button>
+                    <button class="owner-btn danger" type="button" data-act="del">删除</button>
+                `;
+                const section = div.querySelector('.comments-section');
+                div.insertBefore(bar, section);
+                bar.querySelector('[data-act="edit"]').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditModal(item);
+                });
+                bar.querySelector('[data-act="del"]').addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    if (!confirm('确定删除这条内容？删除后无法恢复。')) return;
+                    const table = item.type === 'post' ? 'posts' : 'votes';
+                    try {
+                        const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(item.data.id)}`, {
+                            method: 'DELETE',
+                            headers: AUTH_HEADERS
+                        });
+                        if (!res.ok) {
+                            const raw = await res.text().catch(() => '');
+                            alert(`删除失败 HTTP ${res.status}\n${raw.slice(0, 300)}`);
+                            return;
+                        }
+                        loadContent(true);
+                    } catch (err) {
+                        alert(`网络异常: ${err && err.message ? err.message : err}`);
+                    }
+                });
+            }
+
             const mainArea = div.querySelector('.post-main');
             let clickTimer = null;
 
@@ -562,6 +705,77 @@
                 }
             });
         }
+
+        // ===== 作者本人的 2 分钟编辑/删除窗口 =====
+        function selfCanEdit(item) {
+            if (!currentUser || !item || !item.data) return false;
+            const d = item.data;
+            const authorId = item.type === 'post' ? d.author_id : d.user_id;
+            if (!authorId || String(authorId) !== String(currentUser.id)) return false;
+            const t = new Date(d.created_at).getTime();
+            if (isNaN(t)) return false;
+            return Date.now() - t < SELF_EDIT_WINDOW;
+        }
+
+        let editingItem = null;
+
+        function openEditModal(item) {
+            if (!selfCanEdit(item)) return alert('已超过 2 分钟，不能再编辑。');
+            editingItem = item;
+            const isPost = item.type === 'post';
+            document.getElementById('editHeading').textContent = isPost ? '编辑帖子' : '编辑投票';
+            document.getElementById('editTitle').value = item.data.title || '';
+            const contentEl = document.getElementById('editContent');
+            contentEl.value = isPost ? (item.data.content || '') : '';
+            contentEl.style.display = isPost ? '' : 'none';
+            document.getElementById('editHint').textContent = isPost
+                ? '仅发布后 2 分钟内可编辑'
+                : '仅发布后 2 分钟内可修改标题；投票选项发布后不可更改。';
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        document.getElementById('cancelEdit').onclick = () => {
+            document.getElementById('editModal').classList.remove('active');
+            editingItem = null;
+        };
+
+        document.getElementById('submitEdit').onclick = async () => {
+            if (!editingItem) return;
+            if (!selfCanEdit(editingItem)) {
+                document.getElementById('editModal').classList.remove('active');
+                editingItem = null;
+                return alert('已超过 2 分钟，不能再编辑。');
+            }
+            const title = document.getElementById('editTitle').value.trim();
+            if (!title) return alert('标题不能为空');
+
+            const body = { title };
+            if (editingItem.type === 'post') {
+                const content = document.getElementById('editContent').value.trim();
+                if (!content) return alert('正文不能为空');
+                body.content = content;
+            }
+
+            const table = editingItem.type === 'post' ? 'posts' : 'votes';
+            const id = editingItem.data.id;
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+                    method: 'PATCH',
+                    headers: { ...AUTH_HEADERS, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                if (!res.ok) {
+                    const raw = await res.text().catch(() => '');
+                    alert(`保存失败 HTTP ${res.status}\n${raw.slice(0, 300)}`);
+                    return;
+                }
+                document.getElementById('editModal').classList.remove('active');
+                editingItem = null;
+                loadContent(true);
+            } catch (e) {
+                alert(`网络异常: ${e && e.message ? e.message : e}`);
+            }
+        };
 
         // 提交投票（防止事件冒泡）
         window.submitVote = async (e, voteId, optionIndex) => {
@@ -761,7 +975,64 @@
             return false;
         }
 
-        document.getElementById('newPostBtn').onclick = () => { if (!localStorage.getItem("hg_user_id")) return requireLogin(); document.getElementById('postModal').classList.add('active'); };
+        // ===== 草稿：误关弹窗不丢内容（localStorage） =====
+        const DRAFT_POST_KEY = 'hg_draft_post';
+        const DRAFT_VOTE_KEY = 'hg_draft_vote';
+
+        function readDraft(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+        function saveDraft(key, data) {
+            try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+        }
+        function clearDraft(key) {
+            try { localStorage.removeItem(key); } catch (e) {}
+        }
+
+        ['postTitle', 'postContent'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                saveDraft(DRAFT_POST_KEY, {
+                    title: document.getElementById('postTitle').value,
+                    content: document.getElementById('postContent').value
+                });
+            });
+        });
+        ['voteTitle', 'voteOption1', 'voteOption2', 'voteOption3'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                saveDraft(DRAFT_VOTE_KEY, {
+                    title: document.getElementById('voteTitle').value,
+                    o1: document.getElementById('voteOption1').value,
+                    o2: document.getElementById('voteOption2').value,
+                    o3: document.getElementById('voteOption3').value
+                });
+            });
+        });
+
+        function openPostModal() {
+            if (!localStorage.getItem("hg_user_id")) return requireLogin();
+            const d = readDraft(DRAFT_POST_KEY);
+            if (d) {
+                document.getElementById('postTitle').value = d.title || '';
+                document.getElementById('postContent').value = d.content || '';
+            }
+            document.getElementById('postModal').classList.add('active');
+        }
+        function openVoteModal() {
+            if (!localStorage.getItem("hg_user_id")) return requireLogin();
+            const d = readDraft(DRAFT_VOTE_KEY);
+            if (d) {
+                document.getElementById('voteTitle').value = d.title || '';
+                document.getElementById('voteOption1').value = d.o1 || '';
+                document.getElementById('voteOption2').value = d.o2 || '';
+                document.getElementById('voteOption3').value = d.o3 || '';
+            }
+            document.getElementById('voteModal').classList.add('active');
+        }
+
+        document.getElementById('newPostBtn').onclick = openPostModal;
         document.getElementById('cancelPost').onclick = () => document.getElementById('postModal').classList.remove('active');
         document.getElementById('submitPost').onclick = async () => {
             if (publishBlocked()) return;
@@ -798,7 +1069,7 @@
                 }
             }
             const postBody = { author_id: currentUser.id, author_name: localStorage.getItem("hg_username")||"匿名", category: currentCategory==="全部"?"闲聊":currentCategory, title, content };
-            if (fileUrl) postBody.file_url = fileUrl; postBody.file_name = file.name; // 未建列时不传，避免整帖发不出去
+            if (fileUrl) { postBody.file_url = fileUrl; postBody.file_name = file.name; } // 未建列时不传，避免整帖发不出去
             const res = await fetch(`${SUPABASE_URL}/rest/v1/posts`, {
                 method: "POST",
                 headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
@@ -811,6 +1082,9 @@
             }
             lastPublishAt = Date.now();
             document.getElementById('postImage').value = "";
+            clearDraft(DRAFT_POST_KEY);
+            document.getElementById('postTitle').value = "";
+            document.getElementById('postContent').value = "";
             document.getElementById('postModal').classList.remove('active');
             loadContent();
             } finally {
@@ -821,7 +1095,7 @@
         };
 
         // 发起投票（带分类）
-        document.getElementById('newVoteBtn').onclick = () => { if (!localStorage.getItem("hg_user_id")) return requireLogin(); document.getElementById('voteModal').classList.add('active'); };
+        document.getElementById('newVoteBtn').onclick = openVoteModal;
         document.getElementById('cancelVote').onclick = () => document.getElementById('voteModal').classList.remove('active');
         document.getElementById('submitVoteBtn').onclick = async () => {
             if (publishBlocked()) return;
@@ -861,6 +1135,11 @@
                 return;
             }
             lastPublishAt = Date.now();
+            clearDraft(DRAFT_VOTE_KEY);
+            document.getElementById('voteTitle').value = "";
+            document.getElementById('voteOption1').value = "";
+            document.getElementById('voteOption2').value = "";
+            document.getElementById('voteOption3').value = "";
             document.getElementById('voteModal').classList.remove('active');
             loadContent();
             } finally {
@@ -1132,5 +1411,3 @@
     </script>
 </body>
 </html>
-
-

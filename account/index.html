@@ -129,8 +129,9 @@ nav .icon-wrap span{font-size:20px;}
 .search-wrapper input{background:none;border:none;outline:none;color:var(--fg);font-size:16px;flex:1;}
 
 .pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
-.pill{border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-size:14px;font-weight:500;color:var(--fg);cursor:pointer;transition:background 0.2s;background:transparent;}
-.pill:hover{background:var(--hover);}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-size:14px;font-weight:500;color:var(--fg);cursor:pointer;transition:background 0.2s;background:transparent;text-decoration:none;}
+.pill:hover{background:var(--hover);color:var(--fg);}
+.pill:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
 
 .footer-text{font-size:13px;color:var(--muted);line-height:1.6;text-align:center;max-width:700px;margin:0 auto;}
 .footer-text a{color:var(--blue);text-decoration:underline}
@@ -235,11 +236,11 @@ nav .icon-wrap span{font-size:20px;}
       <input type="text" placeholder="搜索 hg 账号">
     </div>
     <div class="pills">
-      <div class="pill">我的密码</div>
-      <div class="pill">设备</div>
-      <div class="pill">密码管理工具</div>
-      <div class="pill">我的活动记录</div>
-      <div class="pill">邮箱</div>
+      <a class="pill" href="/account/password/">我的密码</a>
+      <a class="pill" href="/account/security/#devices">设备</a>
+      <a class="pill" href="/account/security/#password-manager">密码管理工具</a>
+      <a class="pill" href="/account/activity/">我的活动记录</a>
+      <a class="pill" href="/account/info/">邮箱</a>
     </div>
 
     <!-- 手机端卡片流 -->
@@ -257,6 +258,12 @@ nav .icon-wrap span{font-size:20px;}
       <a href="/account/info/" class="card">
         <div class="card-icon" style="background:#e6f4ea;color:#188038"><span class="material-symbols-outlined">badge</span></div>
         <div class="card-text"><div class="title">个人信息</div><div class="desc">姓名、邮箱、电话、地址</div></div>
+      </a>
+
+      <!-- 我的活动记录 -->
+      <a href="/account/activity/" class="card">
+        <div class="card-icon" style="background:#e4f7fb;color:#007b83"><span class="material-symbols-outlined">history</span></div>
+        <div class="card-text"><div class="title">我的活动记录</div><div class="desc">您近期发布的帖子、投票和评论</div></div>
       </a>
 
       <!-- 分组卡片 -->
@@ -305,8 +312,15 @@ nav .icon-wrap span{font-size:20px;}
 </main>
 
 <script src="/config.js"></script>
+    <script src="/avatar-crop.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
+        // Supabase 客户端（必须在使用前声明：下方登录态代码与头像加载都会引用）
+        const SUPABASE_URL = CONFIG.SUPABASE_URL;
+        const SUPABASE_KEY = CONFIG.SUPABASE_KEY;
+        const { createClient } = supabase;
+        const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
         const myUserId = localStorage.getItem("hg_user_id") || sessionStorage.getItem("hg_user_id");
         const myUsername = localStorage.getItem("hg_username") || sessionStorage.getItem("hg_username") || "未知用户";
         const myEmail = `${myUsername}@hgt.l.cd`;
@@ -343,12 +357,6 @@ nav .icon-wrap span{font-size:20px;}
             })();
         }
 
-        // Supabase 客户端
-        const SUPABASE_URL = CONFIG.SUPABASE_URL;
-        const SUPABASE_KEY = CONFIG.SUPABASE_KEY;
-        const { createClient } = supabase;
-        const db = createClient(SUPABASE_URL, SUPABASE_KEY);
-
         // 头像上传
         const avatarInput = document.createElement('input');
         avatarInput.type = 'file'; avatarInput.accept = 'image/*'; avatarInput.style.display = 'none';
@@ -360,9 +368,22 @@ nav .icon-wrap span{font-size:20px;}
         });
 
         avatarInput.onchange = async (e) => {
-            const file = e.target.files[0];
+            let file = e.target.files[0];
             if (!file || !myUserId) return;
-            
+
+            // 先裁剪成方形并压缩（失败或模块未加载时用原图兜底）
+            if (window.AvatarCrop) {
+                try {
+                    const cropped = await AvatarCrop.open(file, { size: 512, quality: 0.85 });
+                    if (!cropped) { avatarInput.value = ""; return; }
+                    file = cropped;
+                } catch (err) {
+                    alert(err.message || '图片处理失败，请换一张试试。');
+                    avatarInput.value = "";
+                    return;
+                }
+            }
+
             const fileName = `avatars/${myUserId}/${Date.now()}_${file.name}`;
             const { data, error } = await db.storage.from('community').upload(fileName, file, { upsert: true });
             if (error) { alert('上传失败：' + error.message); return; }

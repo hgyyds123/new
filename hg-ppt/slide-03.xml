@@ -1,0 +1,60 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [2][3] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>Talkroom：基于 Supabase Realtime 的实时聊天</p>
+      </content>
+    </shape>
+    <!-- citation: [2] -->
+    <shape type="text" topLeftX="56" topLeftY="128" width="420" height="100">
+      <content textType="body" fontSize="20" lineSpacing="multiple:2" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>消息通过 Supabase 实时通信，聊天室里还接入了一位 AI 助手。</p>
+      </content>
+    </shape>
+    <!-- citation: [3] -->
+    <shape type="text" topLeftX="56" topLeftY="246" width="420" height="176">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(243,244,246)">
+        <ul>
+          <li><p>公共大厅群聊</p></li>
+          <li><p>一对一私聊</p></li>
+          <li><p>在线状态同步</p></li>
+          <li><p>内置敏感词过滤</p></li>
+          <li><p>配套账号系统</p></li>
+        </ul>
+      </content>
+    </shape>
+    <!-- citation: [3] -->
+    <shape type="slides-full-round-rect" topLeftX="56" topLeftY="434" width="230" height="42">
+      <fill>
+        <fillColor color="rgb(8,66,160)"/>
+      </fill>
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(211,227,253)" textAlign="center" verticalAlign="middle">
+        <p>Supabase Realtime</p>
+      </content>
+    </shape>
+    <!-- citation: [2] -->
+    <img src="Ai7abmQ7NoHW9qxGRgqcZgysnIf" topLeftX="516" topLeftY="150" width="408" height="234">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [2][3] -->
+      <p>聊天室是平台的核心功能，底层使用 Supabase Realtime 传递消息。</p>
+      <!-- citation: [3] -->
+      <p>它支持公共大厅和一对一私聊，并能同步在线状态。</p>
+      <!-- citation: [3] -->
+      <p>聊天室内置了敏感词过滤，并配有账号系统。</p>
+      <!-- citation: [2] -->
+      <p>聊天室里还可以直接使用 AI 助手，下一页介绍它。</p>
+    </content>
+  </note>
+</slide>

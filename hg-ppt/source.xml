@@ -1,0 +1,710 @@
+<presentation id="Tc3IsYyh3luYh2dRLwacdxEynSb" xmlns="https://www.larkoffice.com/sml/2.0" width="960" height="540">
+  <title>hg 个人平台介绍</title>
+  <theme>
+    <textStyles>
+      <headline fontColor="rgba(31, 35, 41, 1)"/>
+      <sub-headline fontColor="rgba(31, 35, 41, 1)"/>
+      <body fontColor="rgba(31, 35, 41, 1)"/>
+      <caption fontColor="rgba(155, 158, 162, 1)" fontSize="14"/>
+    </textStyles>
+  </theme>
+  <slide id="pbb">
+    <style>
+      <fill id="fbb">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="440" height="30" topLeftX="64" topLeftY="88" type="text" id="bYa">
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(168, 199, 250, 1)" wrap="false">
+          <p>个人平台 · hg1.dpdns.org</p>
+        </content>
+      </shape>
+      <shape width="460" height="96" topLeftX="60" topLeftY="128" type="text" id="bYS">
+        <content textType="title" fontSize="64" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>你好，世界。</p>
+        </content>
+      </shape>
+      <shape width="400" height="100" topLeftX="64" topLeftY="246" type="text" id="bYQ">
+        <content verticalAlign="top" fontSize="20" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)" lineSpacing="multiple:2">
+          <p>这是我的个人平台，集成了实时聊天、社区分享与复古游戏。</p>
+        </content>
+      </shape>
+      <shape width="118" height="44" topLeftX="64" topLeftY="374" type="slides-full-round-rect" id="bYz">
+        <fill>
+          <fillColor color="rgba(8, 66, 160, 1)"/>
+        </fill>
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(211, 227, 253, 1)">
+          <p>实时聊天</p>
+        </content>
+      </shape>
+      <shape width="118" height="44" topLeftX="196" topLeftY="374" type="slides-full-round-rect" id="bYq">
+        <fill>
+          <fillColor color="rgba(8, 66, 160, 1)"/>
+        </fill>
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(211, 227, 253, 1)">
+          <p>社区分享</p>
+        </content>
+      </shape>
+      <shape width="118" height="44" topLeftX="328" topLeftY="374" type="slides-full-round-rect" id="bYm">
+        <fill>
+          <fillColor color="rgba(8, 66, 160, 1)"/>
+        </fill>
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(211, 227, 253, 1)">
+          <p>复古游戏</p>
+        </content>
+      </shape>
+      <img id="bYI" src="Xkx8bqqjxohkvrxMIONcctbmnLh" width="428" height="312" topLeftX="484" topLeftY="108">
+        <crop type="rect" leftOffset="0.38857142857142435" rightOffset="0.38857142857142435" topOffset="0" bottomOffset="0" presetHandlers="18"/>
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </img>
+    </data>
+    <note id="bYx">
+      <content>
+        <p>这是 hg 个人平台的首页，开场白是“你好，世界”。</p>
+        <p>它把实时聊天、社区分享和复古游戏放在了同一个站点里。</p>
+        <p>接下来按功能模块逐一介绍这个平台。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pbD">
+    <style>
+      <fill id="fbD">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <img id="bYy" src="Sitgbnj6soa0u2xrM6ecBSDsnPc" width="44" height="44" topLeftX="864" topLeftY="28">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="780" height="48" topLeftX="56" topLeftY="44" type="text" id="bYR">
+        <content textType="title" fontSize="30" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>从聊天、社区到游戏，功能都挂在同一个域名下</p>
+        </content>
+      </shape>
+      <shape width="204" height="174" topLeftX="56" topLeftY="128" presetHandlers="16" type="round-rect" id="bYh">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <icon width="28" height="28" topLeftX="76" topLeftY="148" iconType="iconpark/Communicate/comment.svg" id="bwx">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="180" height="30" topLeftX="74" topLeftY="188" type="text" id="bYW">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>Talkroom 聊天室</p>
+        </content>
+      </shape>
+      <shape width="184" height="68" topLeftX="70" topLeftY="224" type="text" id="bYl">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>公聊、私聊、在线状态与 AI 助手</p>
+        </content>
+      </shape>
+      <shape width="204" height="174" topLeftX="276" topLeftY="128" presetHandlers="16" type="round-rect" id="bYF">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <icon width="28" height="28" topLeftX="296" topLeftY="148" iconType="iconpark/Peoples/peoples.svg" id="bwY">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="180" height="30" topLeftX="294" topLeftY="188" type="text" id="bwz">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>Community 社区</p>
+        </content>
+      </shape>
+      <shape width="184" height="68" topLeftX="290" topLeftY="224" type="text" id="bYJ">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>异步发帖讨论，支持长文、点赞与评论</p>
+        </content>
+      </shape>
+      <shape width="204" height="174" topLeftX="496" topLeftY="128" presetHandlers="16" type="round-rect" id="bYc">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <icon width="28" height="28" topLeftX="516" topLeftY="148" iconType="iconpark/Game/game.svg" id="bYf">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="180" height="30" topLeftX="514" topLeftY="188" type="text" id="bww">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>GS 游戏与工具</p>
+        </content>
+      </shape>
+      <shape width="184" height="68" topLeftX="510" topLeftY="224" type="text" id="bwa">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>经典 Flash 小游戏，提供 SWF 下载</p>
+        </content>
+      </shape>
+      <shape width="204" height="174" topLeftX="716" topLeftY="128" presetHandlers="16" type="round-rect" id="bYK">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <icon width="28" height="28" topLeftX="736" topLeftY="148" iconType="iconpark/Health/heart.svg" id="bYE">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="180" height="30" topLeftX="734" topLeftY="188" type="text" id="bYd">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>心理关怀</p>
+        </content>
+      </shape>
+      <shape width="184" height="68" topLeftX="730" topLeftY="224" type="text" id="bwo">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>呼吸引导动画与心理援助热线汇总</p>
+        </content>
+      </shape>
+      <shape width="204" height="174" topLeftX="56" topLeftY="318" presetHandlers="16" type="round-rect" id="bYT">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <icon width="28" height="28" topLeftX="76" topLeftY="338" iconType="iconpark/Edit/code.svg" id="bYN">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="180" height="30" topLeftX="74" topLeftY="378" type="text" id="bYG">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>Developer 开发者</p>
+        </content>
+      </shape>
+      <shape width="184" height="68" topLeftX="70" topLeftY="414" type="text" id="bwp">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>平台架构说明与 API 接口文档</p>
+        </content>
+      </shape>
+      <shape width="204" height="174" topLeftX="276" topLeftY="318" presetHandlers="16" type="round-rect" id="bYe">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <icon width="28" height="28" topLeftX="296" topLeftY="338" iconType="iconpark/Safe/protect.svg" id="bYi">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="180" height="30" topLeftX="294" topLeftY="378" type="text" id="bYs">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>Account 安全设置</p>
+        </content>
+      </shape>
+      <shape width="184" height="68" topLeftX="290" topLeftY="414" type="text" id="bwt">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>账号管理，支持两步验证 (2FA)</p>
+        </content>
+      </shape>
+      <shape width="204" height="174" topLeftX="496" topLeftY="318" presetHandlers="16" type="round-rect" id="bYD">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <icon width="28" height="28" topLeftX="516" topLeftY="338" iconType="iconpark/Health/love-and-help.svg" id="bYX">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="180" height="30" topLeftX="514" topLeftY="378" type="text" id="bYL">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>Support 支援</p>
+        </content>
+      </shape>
+      <shape width="184" height="68" topLeftX="510" topLeftY="414" type="text" id="bwP">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>官方支援中心，使用问题在此查看</p>
+        </content>
+      </shape>
+      <shape width="204" height="174" topLeftX="716" topLeftY="318" presetHandlers="16" type="round-rect" id="bYu">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <icon width="28" height="28" topLeftX="736" topLeftY="338" iconType="iconpark/Brand/android.svg" id="bYU">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="180" height="30" topLeftX="734" topLeftY="378" type="text" id="bYH">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>下载 APK</p>
+        </content>
+      </shape>
+      <shape width="184" height="68" topLeftX="730" topLeftY="414" type="text" id="bwj">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>Android 离线安装包，自动检查更新</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bYg">
+      <content>
+        <p>hg 的首页把平台的功能分成了几个入口。</p>
+        <p>面向使用者的主要是聊天室、社区、游戏中心和心理健康页面。</p>
+        <p>其余入口负责账号安全、开发者文档、支援中心和安卓安装包。</p>
+        <p>下面几页分别展开介绍。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pbL">
+    <style>
+      <fill id="fbL">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <img id="bYp" src="Sitgbnj6soa0u2xrM6ecBSDsnPc" width="44" height="44" topLeftX="864" topLeftY="28">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="780" height="48" topLeftX="56" topLeftY="44" type="text" id="bYP">
+        <content textType="title" fontSize="30" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>Talkroom：基于 Supabase Realtime 的实时聊天</p>
+        </content>
+      </shape>
+      <shape width="420" height="100" topLeftX="56" topLeftY="128" type="text" id="bYY">
+        <content verticalAlign="top" fontSize="20" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)" lineSpacing="multiple:2">
+          <p>消息通过 Supabase 实时通信，聊天室里还接入了一位 AI 助手。</p>
+        </content>
+      </shape>
+      <shape width="420" height="176" topLeftX="56" topLeftY="246" type="text" id="bYo">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>公共大厅群聊</p>
+            </li>
+            <li>
+              <p>一对一私聊</p>
+            </li>
+            <li>
+              <p>在线状态同步</p>
+            </li>
+            <li>
+              <p>内置敏感词过滤</p>
+            </li>
+            <li>
+              <p>配套账号系统</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="230" height="42" topLeftX="56" topLeftY="434" type="slides-full-round-rect" id="bYt">
+        <fill>
+          <fillColor color="rgba(8, 66, 160, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(211, 227, 253, 1)">
+          <p>Supabase Realtime</p>
+        </content>
+      </shape>
+      <img id="bYj" src="Ai7abmQ7NoHW9qxGRgqcZgysnIf" width="408" height="234" topLeftX="516" topLeftY="150">
+        <crop type="rect" leftOffset="0" rightOffset="-5.684341886080802e-14" topOffset="0.08609271523175721" bottomOffset="0.08609271523178563" presetHandlers="16"/>
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </img>
+    </data>
+    <note id="bYw">
+      <content>
+        <p>聊天室是平台的核心功能，底层使用 Supabase Realtime 传递消息。</p>
+        <p>它支持公共大厅和一对一私聊，并能同步在线状态。</p>
+        <p>聊天室内置了敏感词过滤，并配有账号系统。</p>
+        <p>聊天室里还可以直接使用 AI 助手，下一页介绍它。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pbK">
+    <style>
+      <fill id="fbK">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <img id="bYC" src="Sitgbnj6soa0u2xrM6ecBSDsnPc" width="44" height="44" topLeftX="864" topLeftY="28">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="780" height="48" topLeftX="56" topLeftY="44" type="text" id="bYk">
+        <content textType="title" fontSize="30" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>hg AI 助手：云端大模型，也能被你的项目调用</p>
+        </content>
+      </shape>
+      <shape width="190" height="84" topLeftX="56" topLeftY="176" presetHandlers="16" type="round-rect" id="bYV">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true">
+          <p>你的应用或聊天室</p>
+        </content>
+      </shape>
+      <line id="bYB" startX="246" startY="218" endX="276.01666203960724" endY="218">
+        <border color="rgba(168, 199, 250, 1)"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <shape width="190" height="84" topLeftX="276" topLeftY="176" presetHandlers="16" type="round-rect" id="bYb">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true">
+          <p>Webhook 或 API</p>
+        </content>
+      </shape>
+      <line id="bYA" startX="466" startY="218" endX="496.01666203960724" endY="218">
+        <border color="rgba(168, 199, 250, 1)"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <shape width="190" height="84" topLeftX="496" topLeftY="176" presetHandlers="16" type="round-rect" id="bYv">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true">
+          <p>Wasmer Edge</p>
+        </content>
+      </shape>
+      <line id="bYO" startX="686" startY="218" endX="716.0166620396072" endY="218">
+        <border color="rgba(168, 199, 250, 1)"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <shape width="190" height="84" topLeftX="716" topLeftY="176" presetHandlers="16" type="round-rect" id="bYr">
+        <fill>
+          <fillColor color="rgba(8, 66, 160, 1)"/>
+        </fill>
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(211, 227, 253, 1)" bold="true">
+          <p>云端大语言模型</p>
+        </content>
+      </shape>
+      <shape width="850" height="64" topLeftX="56" topLeftY="296" presetHandlers="16" type="round-rect" id="bYZ">
+        <fill>
+          <fillColor color="rgba(30, 31, 32, 1)"/>
+        </fill>
+        <content fontSize="18" fontFamily="Roboto Mono" color="rgba(168, 199, 250, 1)">
+          <p>POST https://hgai-61677.wasmer.app/webhook</p>
+        </content>
+      </shape>
+      <shape width="850" height="90" topLeftX="56" topLeftY="388" type="text" id="bYn">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)">
+          <p>内置能力：知识库问答、长短文本生成，由 Wasmer Edge 实时处理并返回结果。</p>
+          <p>调用方式：在聊天室中通过 Webhook 或 API 直接调用 hg AI。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bYM">
+      <content>
+        <p>hg AI 助手是一个对话机器人，背后调用云端的大语言模型。</p>
+        <p>它支持知识库问答和长短文本生成，请求由 Wasmer Edge 实时处理。</p>
+        <p>其他项目也可以接入，在聊天室中通过 Webhook 或 API 直接调用。</p>
+        <p>页面下方是开发者门户给出的接口地址。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pbG">
+    <style>
+      <fill id="fbG">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <img id="bwQ" src="Sitgbnj6soa0u2xrM6ecBSDsnPc" width="44" height="44" topLeftX="864" topLeftY="28">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="780" height="48" topLeftX="56" topLeftY="44" type="text" id="bwM">
+        <content textType="title" fontSize="30" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>Community：异步发帖，点赞和楼中楼评论</p>
+        </content>
+      </shape>
+      <img id="bwA" src="MrpdbJwrKowFx7xMWgNcGCcenpe" width="408" height="230" topLeftX="56" topLeftY="150">
+        <crop type="rect" leftOffset="0.2941176470588118" rightOffset="0.29411764705884025" topOffset="0" bottomOffset="0" presetHandlers="16"/>
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </img>
+      <shape width="416" height="96" topLeftX="504" topLeftY="142" type="text" id="bwS">
+        <content verticalAlign="top" fontSize="20" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)" lineSpacing="multiple:2">
+          <p>不用同时在线的异步发帖与讨论系统，帖子数据存储在云端。</p>
+        </content>
+      </shape>
+      <shape width="416" height="110" topLeftX="504" topLeftY="256" type="text" id="bwm">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" list="bullet" listStyle="circle-hollow-square">
+          <ul>
+            <li>
+              <p>发布长图文</p>
+            </li>
+            <li>
+              <p>点赞互动</p>
+            </li>
+            <li>
+              <p>楼中楼评论</p>
+            </li>
+          </ul>
+        </content>
+      </shape>
+      <shape width="416" height="96" topLeftX="504" topLeftY="384" type="text" id="bwI">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>页面设有“发新帖”和“发起投票”入口，板块分为全部、#闲聊、#求助、#分享，并可按标题、正文或作者搜索。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bwq">
+      <content>
+        <p>社区是一个异步的发帖讨论区，大家不用同时在线。</p>
+        <p>帖子支持长图文，其他人可以点赞，也可以在楼中楼里接着评论。</p>
+        <p>页面上可以直接发新帖或发起投票，内容按闲聊、求助、分享等板块划分。</p>
+        <p>找不到帖子时，可以按标题、正文或作者搜索。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pbk">
+    <style>
+      <fill id="fbk">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <img id="bwV" src="Sitgbnj6soa0u2xrM6ecBSDsnPc" width="44" height="44" topLeftX="864" topLeftY="28">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="780" height="48" topLeftX="56" topLeftY="44" type="text" id="bwZ">
+        <content textType="title" fontSize="30" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>复古游戏与心理关怀：热闹之外，留一个安静的角落</p>
+        </content>
+      </shape>
+      <shape width="420" height="34" topLeftX="56" topLeftY="114" type="text" id="bwJ">
+        <content fontSize="22" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>GS 游戏与工具</p>
+        </content>
+      </shape>
+      <shape width="420" height="84" topLeftX="56" topLeftY="156" type="text" id="bwC">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)">
+          <p>游戏以 SWF 格式提供下载。网页端 Flash 运行环境已移除，本地游玩需使用开源播放器（如 CefFlashBrowser）。</p>
+        </content>
+      </shape>
+      <img id="bwb" src="XkkjbUbseo18Hbxp22DcP27Inle" width="234" height="227.99999999999997" topLeftX="56" topLeftY="252">
+        <crop type="rect" leftOffset="0" rightOffset="0" topOffset="0.08163265306120593" bottomOffset="0.08163265306126277" presetHandlers="16"/>
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </img>
+      <shape width="164" height="40" topLeftX="312" topLeftY="262" type="text" id="bwB">
+        <content fontSize="28" fontFamily="Microsoft YaHei" color="rgba(168, 199, 250, 1)" bold="true" wrap="false">
+          <p>156 KB</p>
+        </content>
+      </shape>
+      <shape width="164" height="60" topLeftX="312" topLeftY="306" type="text" id="bwn">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>中国行政区狙击游戏 · SWF</p>
+        </content>
+      </shape>
+      <shape width="164" height="40" topLeftX="312" topLeftY="382" type="text" id="bwK">
+        <content fontSize="28" fontFamily="Microsoft YaHei" color="rgba(168, 199, 250, 1)" bold="true" wrap="false">
+          <p>248 KB</p>
+        </content>
+      </shape>
+      <shape width="164" height="60" topLeftX="312" topLeftY="426" type="text" id="bwv">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)">
+          <p>中国地形区拼图 · SWF</p>
+        </content>
+      </shape>
+      <line id="bwr" startX="490.00000000000006" startY="114" endX="490.00000000000006" endY="482.00135869314397">
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </line>
+      <shape width="400" height="34" topLeftX="520" topLeftY="114" type="text" id="bwg">
+        <content fontSize="22" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>心理关怀</p>
+        </content>
+      </shape>
+      <shape width="400" height="84" topLeftX="520" topLeftY="156" type="text" id="bwk">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)">
+          <p>提供舒缓的呼吸引导动画，以及全国免费心理危机干预热线汇总。</p>
+        </content>
+      </shape>
+      <img id="bwO" src="BxiHbZeC1oQSrVxFTp3cdZlknLu" width="372" height="211" topLeftX="520" topLeftY="252">
+        <crop type="rect" leftOffset="0" rightOffset="-5.684341886080802e-14" topOffset="0.02317880794703342" bottomOffset="0.023178807946976576" presetHandlers="16"/>
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </img>
+    </data>
+    <note id="bwW">
+      <content>
+        <p>游戏中心收录了中国行政区狙击、中国地形区拼图这类经典 Flash 小游戏，以 SWF 文件下载。</p>
+        <p>为了符合相关规定，网页端已经不再提供 Flash 运行环境，下载后需要用开源播放器在本地运行。</p>
+        <p>平台的另一个页面是心理关怀，提供呼吸引导动画和全国免费心理危机干预热线的汇总。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pbQ">
+    <style>
+      <fill id="fbQ">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <img id="bwT" src="Sitgbnj6soa0u2xrM6ecBSDsnPc" width="44" height="44" topLeftX="864" topLeftY="28">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="780" height="48" topLeftX="56" topLeftY="44" type="text" id="bwD">
+        <content textType="title" fontSize="30" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>统一账号与两步验证，另有 Android 离线安装包</p>
+        </content>
+      </shape>
+      <img id="bwy" src="Tnfjbr7bxoCNALxSwRScqNYEnDf" width="400" height="218.00000000000003" topLeftX="56" topLeftY="126">
+        <crop type="rect" leftOffset="0" rightOffset="0" topOffset="0.05077262693156115" bottomOffset="0.05077262693154694" presetHandlers="16"/>
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </img>
+      <shape width="400" height="110" topLeftX="56" topLeftY="366" type="text" id="bwE">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)">
+          <p>账号系统基于 Supabase Auth，支持邮箱注册和登录，并提供基于 TOTP 算法的两步验证 (2FA)。</p>
+        </content>
+      </shape>
+      <line id="bwe" startX="480" startY="126" endX="480.00000000000006" endY="466.0014705850549">
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </line>
+      <img id="bwu" src="Lxhdb2AtsoFYckxhsrlcnL5Onkf" width="400" height="221" topLeftX="504" topLeftY="126">
+        <crop type="rect" leftOffset="0.2259999999999991" rightOffset="0.2259999999999991" topOffset="0" bottomOffset="0" presetHandlers="16"/>
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </img>
+      <shape width="400" height="110" topLeftX="504" topLeftY="368" type="text" id="bwl">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)">
+          <p>下载入口提供 Android 离线安装包，可离线使用，并会自动检查更新。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bwc">
+      <content>
+        <p>账号是平台的统一登录入口，基于 Supabase Auth，可以用邮箱注册和登录。</p>
+        <p>账号还支持基于 TOTP 算法的两步验证，用来保护数据安全。</p>
+        <p>平台同时提供安卓安装包，下载后可以离线使用，并会自动检查更新。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pbC">
+    <style>
+      <fill id="fbC">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <img id="bow" src="Sitgbnj6soa0u2xrM6ecBSDsnPc" width="44" height="44" topLeftX="864" topLeftY="28">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="780" height="48" topLeftX="56" topLeftY="44" type="text" id="boP">
+        <content textType="title" fontSize="30" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>开发者门户：架构说明、接口文档与可调用的 AI</p>
+        </content>
+      </shape>
+      <img id="boz" src="EPQnb9UjAonIOwxmIawcZPPXnNc" width="238" height="372" topLeftX="56" topLeftY="118">
+        <crop type="rect" leftOffset="0.2879999999999967" rightOffset="0.2879999999999825" topOffset="0" bottomOffset="0" presetHandlers="16"/>
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </img>
+      <shape width="594" height="90" topLeftX="326" topLeftY="122" type="text" id="bwd">
+        <content verticalAlign="top" fontSize="20" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)">
+          <p>从实时通信到云端 AI，开发者门户把平台的各项服务整理成开箱即用的接口与轻量级工具。</p>
+        </content>
+      </shape>
+      <line id="bwH" startX="326" startY="226" endX="920.0008417502454" endY="226">
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </line>
+      <icon width="28" height="28" topLeftX="326" topLeftY="246" iconType="iconpark/Edit/code.svg" id="boo">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="548" height="30" topLeftX="372" topLeftY="238" type="text" id="boj">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>平台架构说明与 API 接口文档</p>
+        </content>
+      </shape>
+      <shape width="548" height="28" topLeftX="372" topLeftY="270" type="text" id="bwG">
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)" wrap="false">
+          <p>首页入口说明中包含底层技术支持</p>
+        </content>
+      </shape>
+      <icon width="28" height="28" topLeftX="326" topLeftY="326" iconType="iconpark/Hardware/robot.svg" id="bwh">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="548" height="30" topLeftX="372" topLeftY="318" type="text" id="bop">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>hg AI 助手</p>
+        </content>
+      </shape>
+      <shape width="548" height="28" topLeftX="372" topLeftY="350" type="text" id="box">
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)" wrap="false">
+          <p>调用云端大语言模型，经 Wasmer Edge 实时处理</p>
+        </content>
+      </shape>
+      <icon width="28" height="28" topLeftX="326" topLeftY="406" iconType="iconpark/Communicate/comment.svg" id="bws">
+        <fill>
+          <fillColor color="rgba(168, 199, 250, 1)"/>
+        </fill>
+      </icon>
+      <shape width="548" height="30" topLeftX="372" topLeftY="398" type="text" id="boY">
+        <content fontSize="18" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>Talkroom 实时通信</p>
+        </content>
+      </shape>
+      <shape width="548" height="28" topLeftX="372" topLeftY="430" type="text" id="bot">
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(166, 171, 179, 1)" wrap="false">
+          <p>基于 Supabase Realtime，内置敏感词过滤与账号系统</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bwL">
+      <content>
+        <p>开发者门户把平台的服务集中做了说明，方便在此基础上继续搭建应用。</p>
+        <p>这里可以查看平台架构说明、API 接口文档和底层技术支持。</p>
+        <p>门户里逐项介绍了实时通信、hg AI 助手等服务各自使用的技术。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pbA">
+    <style>
+      <fill id="fbA">
+        <fillColor color="rgba(19, 19, 20, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <img id="bwF" src="Sitgbnj6soa0u2xrM6ecBSDsnPc" width="104" height="104" topLeftX="796" topLeftY="318">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="300" height="30" topLeftX="64" topLeftY="104" type="text" id="bwN">
+        <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(168, 199, 250, 1)" wrap="false">
+          <p>欢迎访问</p>
+        </content>
+      </shape>
+      <shape width="620" height="96" topLeftX="60" topLeftY="140" type="text" id="bwX">
+        <content textType="title" fontSize="60" fontFamily="Microsoft YaHei" color="rgba(243, 244, 246, 1)" bold="true" wrap="false">
+          <p>hg1.dpdns.org</p>
+        </content>
+      </shape>
+      <shape width="600" height="40" topLeftX="64" topLeftY="248" type="text" id="bwf">
+        <content fontSize="22" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)" wrap="false">
+          <p>实时聊天 · 社区分享 · 复古游戏</p>
+        </content>
+      </shape>
+      <line id="bwi" startX="64" startY="318" endX="664.0008333327547" endY="318">
+        <border color="rgba(52, 54, 60, 1)" width="1"/>
+      </line>
+      <shape width="640" height="150" topLeftX="64" topLeftY="342" type="text" id="bwU">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(206, 210, 216, 1)">
+          <p>开发者门户：developers.hg1.dpdns.org</p>
+          <p>支援中心：support.hg1.dpdns.org</p>
+          <p>更新日志：hg1.dpdns.org/updates/</p>
+          <p>Android 安装包：hg1.dpdns.org/hg_app.apk</p>
+          <p>联系我们：info@hg1.dpdns.org</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bwR">
+      <content>
+        <p>以上就是这个个人平台的主要功能，站点地址是 hg1.dpdns.org。</p>
+        <p>想继续了解可以打开开发者门户、支援中心或更新日志。</p>
+        <p>安卓安装包在首页下载，有问题可以发邮件联系。</p>
+      </content>
+    </note>
+  </slide>
+</presentation>

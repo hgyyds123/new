@@ -1,0 +1,51 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [9][11] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>统一账号与两步验证，另有 Android 离线安装包</p>
+      </content>
+    </shape>
+    <!-- citation: [9] -->
+    <img src="Tnfjbr7bxoCNALxSwRScqNYEnDf" topLeftX="56" topLeftY="126" width="400" height="218">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+    <!-- citation: [9] -->
+    <shape type="text" topLeftX="56" topLeftY="366" width="400" height="110">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>账号系统基于 Supabase Auth，支持邮箱注册和登录，并提供基于 TOTP 算法的两步验证 (2FA)。</p>
+      </content>
+    </shape>
+    <line startX="480" startY="126" endX="480" endY="466">
+      <border color="rgb(52,54,60)" width="1"/>
+    </line>
+    <!-- citation: [11] -->
+    <img src="Lxhdb2AtsoFYckxhsrlcnL5Onkf" topLeftX="504" topLeftY="126" width="400" height="221">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+    <!-- citation: [11] -->
+    <shape type="text" topLeftX="504" topLeftY="368" width="400" height="110">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>下载入口提供 Android 离线安装包，可离线使用，并会自动检查更新。</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [9] -->
+      <p>账号是平台的统一登录入口，基于 Supabase Auth，可以用邮箱注册和登录。</p>
+      <!-- citation: [9] -->
+      <p>账号还支持基于 TOTP 算法的两步验证，用来保护数据安全。</p>
+      <!-- citation: [11] -->
+      <p>平台同时提供安卓安装包，下载后可以离线使用，并会自动检查更新。</p>
+    </content>
+  </note>
+</slide>

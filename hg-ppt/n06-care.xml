@@ -1,0 +1,107 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [18] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>心理关怀：先接住情绪，再把电话号摆出来</p>
+      </content>
+    </shape>
+    <!-- citation: [18] -->
+    <shape type="text" topLeftX="56" topLeftY="122" width="330" height="40">
+      <content textType="body" fontSize="24" bold="true" fontFamily="微软雅黑" color="rgb(168,199,250)" wrap="false">
+        <p>你在这里是安全的</p>
+      </content>
+    </shape>
+    <!-- citation: [18] -->
+    <shape type="text" topLeftX="56" topLeftY="170" width="330" height="96">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>无论你现在感受到什么，都是真实的，也都值得被认真对待。你不需要一个人扛着。</p>
+      </content>
+    </shape>
+    <!-- citation: [8][18] -->
+    <shape type="text" topLeftX="56" topLeftY="266" width="330" height="90">
+      <content textType="body" fontSize="16" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>页面滚动着“难过不是软弱”“今天只做到呼吸，也很好”“慢慢来，不用急着好起来”这类短句，并配有呼吸引导动画。</p>
+      </content>
+    </shape>
+
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="56" topLeftY="362" width="330" height="24">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(168,199,250)" wrap="false">
+        <p>免费、保密、随时可以打</p>
+      </content>
+    </shape>
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="56" topLeftY="392" width="164" height="30">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>12356</p>
+      </content>
+    </shape>
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="56" topLeftY="424" width="164" height="46">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>全国心理援助热线，国家卫健委统一热线</p>
+      </content>
+    </shape>
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="236" topLeftY="392" width="174" height="30">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>400-161-9995</p>
+      </content>
+    </shape>
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="236" topLeftY="424" width="174" height="46">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>希望24热线，按 1 至 4 分专线</p>
+      </content>
+    </shape>
+
+    <!-- citation: [17] -->
+    <img src="XI24bQDycoF6tRxyyiRcWlsynde" topLeftX="424" topLeftY="120" width="250" height="299">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="696" topLeftY="120" width="224" height="30">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>010-82951332</p>
+      </content>
+    </shape>
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="696" topLeftY="156" width="224" height="66">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>北京心理危机研究与干预中心，24 小时，手机用户拨打</p>
+      </content>
+    </shape>
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="696" topLeftY="240" width="224" height="30">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>12355</p>
+      </content>
+    </shape>
+    <!-- citation: [17] -->
+    <shape type="text" topLeftX="696" topLeftY="276" width="224" height="66">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>青少年服务台，共青团运营，免费保密，可做心理与法律咨询</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [18] -->
+      <p>心理关怀页面的做法是先接住情绪：开头就写“你在这里是安全的”，不要求你立刻好起来。</p>
+      <!-- citation: [18] -->
+      <p>页面上滚动着二十来句安慰的话，还配了呼吸引导动画。</p>
+      <!-- citation: [17] -->
+      <p>往下是四组热线，全部免费、保密、24 小时可打。</p>
+      <!-- citation: [17] -->
+      <p>12356 是国家卫健委的统一热线，12355 是共青团面向青少年的服务台。</p>
+    </content>
+  </note>
+</slide>

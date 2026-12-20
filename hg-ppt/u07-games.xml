@@ -1,0 +1,86 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [13][26] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>GS 游戏中心：改成下载 SWF，网页端不再跑 Flash</p>
+      </content>
+    </shape>
+    <!-- citation: [13] -->
+    <shape type="text" topLeftX="56" topLeftY="122" width="420" height="56">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>页面收录两款经典 Flash 小游戏，以 SWF 文件提供下载。</p>
+      </content>
+    </shape>
+    <shape type="round-rect" topLeftX="56" topLeftY="192" width="420" height="148" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Safe/protect.svg" topLeftX="76" topLeftY="210" width="24" height="24">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <!-- citation: [13][26] -->
+    <shape type="text" topLeftX="74" topLeftY="244" width="386" height="88">
+      <content textType="body" fontSize="15" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>网页端 Flash 环境已移除，可执行文件不再提供；原有的“Flash 本地播放器”条目已停用。本地游玩需用开源播放器（如 CefFlashBrowser）。</p>
+      </content>
+    </shape>
+
+    <!-- citation: [13] -->
+    <shape type="text" topLeftX="56" topLeftY="352" width="120" height="28">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(168,199,250)" wrap="false">
+        <p>156 KB</p>
+      </content>
+    </shape>
+    <!-- citation: [13] -->
+    <shape type="text" topLeftX="186" topLeftY="354" width="290" height="26">
+      <content textType="body" fontSize="18" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>中国行政区狙击游戏 · SWF</p>
+      </content>
+    </shape>
+    <!-- citation: [13] -->
+    <shape type="text" topLeftX="56" topLeftY="404" width="120" height="28">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(168,199,250)" wrap="false">
+        <p>248 KB</p>
+      </content>
+    </shape>
+    <!-- citation: [13] -->
+    <shape type="text" topLeftX="186" topLeftY="406" width="290" height="26">
+      <content textType="body" fontSize="18" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>中国地形区拼图 · SWF</p>
+      </content>
+    </shape>
+
+    <!-- citation: [13] -->
+    <img src="XkkjbUbseo18Hbxp22DcP27Inle" topLeftX="520" topLeftY="122" width="308" height="300">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+    <!-- citation: [13] -->
+    <shape type="text" topLeftX="520" topLeftY="436" width="330" height="30">
+      <content textType="body" fontSize="14" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>游戏中心列表：两款 SWF 与已停用的播放器条目</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [13] -->
+      <p>游戏中心收了两款经典 Flash 小游戏：中国行政区狙击和中国地形区拼图。</p>
+      <!-- citation: [13][26] -->
+      <p>为了合规，网页端不再提供 Flash 运行环境，可执行文件也撤掉了，只剩 SWF 本体可以下载。</p>
+      <!-- citation: [26] -->
+      <p>列表第一项“Flash 本地播放器”同样标了已停用。</p>
+      <p>想玩就得自己配一个开源播放器，比如 CefFlashBrowser。</p>
+    </content>
+  </note>
+</slide>

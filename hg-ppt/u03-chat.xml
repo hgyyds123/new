@@ -1,0 +1,73 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [2][3] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>Talkroom：实时消息和大厅、私聊都在一个框里</p>
+      </content>
+    </shape>
+    <!-- citation: [2][3] -->
+    <shape type="text" topLeftX="56" topLeftY="122" width="424" height="76">
+      <content textType="body" fontSize="20" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>消息走 Supabase Realtime，发送后即时到达，不需要刷新页面。</p>
+      </content>
+    </shape>
+    <!-- citation: [3] -->
+    <shape type="text" topLeftX="56" topLeftY="212" width="424" height="180">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(243,244,246)">
+        <ul>
+          <li><p>公共大厅群聊</p></li>
+          <li><p>一对一私聊</p></li>
+          <li><p>在线状态同步</p></li>
+          <li><p>内置敏感词过滤</p></li>
+          <li><p>配套账号系统</p></li>
+        </ul>
+      </content>
+    </shape>
+    <!-- citation: [25] -->
+    <shape type="text" topLeftX="56" topLeftY="396" width="424" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>2026-09-17 增加聊天室封禁功能</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="56" topLeftY="430" width="424" height="46">
+      <content textType="body" fontSize="16" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>同一个输入框里，输入 hi hg 加内容即可召唤 AI。</p>
+      </content>
+    </shape>
+
+    <!-- citation: [2] -->
+    <img src="Ai7abmQ7NoHW9qxGRgqcZgysnIf" topLeftX="516" topLeftY="150" width="408" height="234">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+    <!-- citation: [3] -->
+    <shape type="slides-full-round-rect" topLeftX="516" topLeftY="404" width="230" height="42">
+      <fill>
+        <fillColor color="rgb(8,66,160)"/>
+      </fill>
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(211,227,253)" textAlign="center" verticalAlign="middle">
+        <p>Supabase Realtime</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [2][3] -->
+      <p>聊天室是平台最早成型的功能，消息通过 Supabase Realtime 传递。</p>
+      <!-- citation: [3] -->
+      <p>公共大厅、一对一私聊和在线状态都在同一个界面里，消息发送前还会经过敏感词过滤。</p>
+      <!-- citation: [25] -->
+      <p>2026 年 9 月，聊天室又加入了封禁功能。</p>
+      <!-- citation: [21] -->
+      <p>现在在输入框里敲 hi hg，就能把 AI 叫出来回答问题。</p>
+    </content>
+  </note>
+</slide>

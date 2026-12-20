@@ -9,6 +9,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>安全性与登录 · hg 账号</title>
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 /* ================= 严格对齐原版变量 ================= */
@@ -30,6 +32,10 @@
     --warn-c: #fffade;
     --warn-on: #2f1400;
     --secondary-c: #c2e7ff;
+
+    /* 危险操作 */
+    --error: #b3261e;
+    --error-c: #fce8e6;
 }
 @media(prefers-color-scheme: dark) {
     :root {
@@ -49,6 +55,9 @@
         --warn-c: #4d2600;
         --warn-on: #fff2b4;
         --secondary-c: #004a77;
+
+        --error: #f2b8b5;
+        --error-c: #4d1a1a;
     }
 }
 
@@ -129,6 +138,18 @@ h2{font-size:16px;font-weight:500;margin:0;color:var(--fg)}
 .tool:hover{background:var(--hover)}
 .tool .ms{font-size:18px;color:var(--blue)}
 
+/* ================= 新增区块：设备 / 密码管理工具 / 注销账号 ================= */
+.extra{margin:24px 0;display:flex;flex-direction:column;gap:12px}
+.extra>.head{padding:0 8px}
+
+.danger{border:1px solid var(--error);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.danger-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--error)}
+.danger-title .material-symbols-outlined{font-size:20px}
+.danger-desc{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+.danger-btn{align-self:flex-start;border:1px solid var(--error);background:none;color:var(--error);border-radius:100px;padding:8px 16px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:background .2s}
+.danger-btn:hover{background:var(--error-c)}
+.danger-btn:disabled{opacity:.5;cursor:not-allowed}
+
 /* ================= 手机端（卡片流） ================= */
 .mobile-cards{display:none}
 
@@ -138,6 +159,8 @@ h2{font-size:16px;font-weight:500;margin:0;color:var(--fg)}
   header{padding:16px}
   .content{padding:16px 16px 80px 16px; max-width:100%}
   h1, .section>.head {padding: 0 4px;}
+  .extra{margin:16px 0}
+  .extra>.head{padding:0 4px}
   
   .mobile-cards{display:flex;flex-direction:column;gap:16px;width:100%;}
   
@@ -310,6 +333,54 @@ footer a:hover{text-decoration:underline;color:var(--fg)}
       </a>
     </div>
 
+    <!-- ================= 登录设备管理 ================= -->
+    <div class="extra" id="devices">
+      <div class="head"><h2>登录设备</h2><p class="sub">管理已登录您账号的设备</p></div>
+      <div class="card">
+        <span class="ico"><span class="material-symbols-outlined">devices</span></span>
+        <span class="body">
+          <span class="title">当前设备 <span class="chip info" style="margin-left:8px;margin-top:0;vertical-align:middle;">本机</span></span>
+          <span class="desc" id="currentDeviceDesc">正在识别浏览器与系统…</span>
+          <span class="desc" id="currentDeviceTime"></span>
+        </span>
+      </div>
+      <div class="card">
+        <span class="ico"><span class="material-symbols-outlined">info</span></span>
+        <span class="body">
+          <span class="title">关于其他设备</span>
+          <span class="desc">受当前接口权限限制，本站无法列出您账号下其他设备的具体清单，只能展示当前正在使用的设备，并支持在所有设备上一键退出登录。</span>
+        </span>
+      </div>
+      <div class="tools">
+        <button type="button" class="tool js-sign-out-all"><span class="material-symbols-outlined">logout</span>在所有设备上退出登录</button>
+      </div>
+    </div>
+
+    <!-- ================= 密码管理工具 ================= -->
+    <div class="extra" id="password-manager">
+      <div class="head"><h2>密码管理工具</h2><p class="sub">由浏览器或系统的密码管理器保管您的密码</p></div>
+      <div class="card">
+        <span class="ico"><span class="material-symbols-outlined">key</span></span>
+        <span class="body">
+          <span class="title">本站不存储您的明文密码</span>
+          <span class="desc">hg 只在登录时校验密码，页面上不会显示密码内容。建议开启浏览器或系统自带的密码管理器来保存和自动填充密码，这样更安全，也能避免遗忘。</span>
+        </span>
+      </div>
+      <div class="tools">
+        <a href="/account/password/" class="tool"><span class="material-symbols-outlined">password</span>修改 hg 密码</a>
+      </div>
+    </div>
+
+    <!-- ================= 注销账号（危险区域） ================= -->
+    <div class="extra" id="danger-zone">
+      <div class="danger">
+        <div class="danger-title"><span class="material-symbols-outlined">warning</span>注销 hg 账号</div>
+        <p class="danger-desc">注销后，您在 hg 发布的帖子、投票、评论、关注关系和通知都会被永久删除，且无法恢复。</p>
+        <p class="danger-desc">受 publishable key 权限限制，认证系统中的账号本身可能仍然保留；站点侧的数据会被清除。如需彻底删除账号，请联系管理员。</p>
+        <button type="button" class="danger-btn js-delete-account">注销账号</button>
+      </div>
+    </div>
+
   </div>
 </main>
 
@@ -330,8 +401,19 @@ footer a:hover{text-decoration:underline;color:var(--fg)}
     document.getElementById("virtualEmailDesktop").textContent = myEmail;
     document.getElementById("virtualEmailMobile").textContent = myEmail;
 
-    const SUPABASE_URL = "https://hgai-61677.wasmer.app/proxy";
-    const SUPABASE_KEY = "sb_publishable__aIeUQuHcERXr2KUj6KQuA_UkCYMw8p";
+    const SUPABASE_URL = CONFIG.SUPABASE_URL;
+    const SUPABASE_KEY = CONFIG.SUPABASE_KEY;
+    const AUTH_HEADERS = { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` };
+
+    // Supabase 客户端（仅用于全局退出登录；初始化失败不影响页面其余功能）
+    let db = null;
+    try {
+        if (window.supabase && window.supabase.createClient) {
+            db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        }
+    } catch (e) {
+        console.warn("Supabase 客户端初始化失败", e);
+    }
 
     async function loadMfaStatus() {
         if (!myUserId) return;
@@ -370,6 +452,136 @@ footer a:hover{text-decoration:underline;color:var(--fg)}
         }
     }
     loadMfaStatus();
+
+    // ================= 登录设备 =================
+    function detectBrowserName(ua) {
+        if (/Edg\//.test(ua)) return "Microsoft Edge";
+        if (/OPR\/|Opera/.test(ua)) return "Opera";
+        if (/SamsungBrowser/.test(ua)) return "Samsung Internet";
+        if (/Firefox\//.test(ua)) return "Firefox";
+        if (/Chrome\//.test(ua)) return "Chrome";
+        if (/Safari\//.test(ua)) return "Safari";
+        return "其他浏览器";
+    }
+
+    function detectOsName(ua) {
+        if (/Windows NT/.test(ua)) return "Windows";
+        if (/Android/.test(ua)) return "Android";
+        if (/iPhone|iPad|iPod/.test(ua)) return "iOS";
+        if (/Mac OS X|Macintosh/.test(ua)) return "macOS";
+        if (/Linux/.test(ua)) return "Linux";
+        return "未知系统";
+    }
+
+    function renderCurrentDevice() {
+        const ua = navigator.userAgent || "";
+        const descEl = document.getElementById("currentDeviceDesc");
+        const timeEl = document.getElementById("currentDeviceTime");
+        if (descEl) descEl.textContent = `${detectBrowserName(ua)} · ${detectOsName(ua)}`;
+        if (!timeEl) return;
+        let timeText;
+        try {
+            timeText = new Date().toLocaleString("zh-CN", {
+                year: "numeric", month: "2-digit", day: "2-digit",
+                hour: "2-digit", minute: "2-digit"
+            });
+        } catch (e) {
+            timeText = new Date().toString();
+        }
+        timeEl.textContent = `当前时间：${timeText}`;
+    }
+    renderCurrentDevice();
+
+    async function signOutAllDevices() {
+        if (!confirm("确定要在所有设备上退出登录吗？退出后需要重新输入密码才能继续使用。")) return;
+        document.querySelectorAll(".js-sign-out-all").forEach(btn => { btn.disabled = true; });
+        try {
+            if (db && db.auth && db.auth.signOut) await db.auth.signOut({ scope: "global" });
+        } catch (e) {
+            console.warn("全局退出请求失败，继续清除本地登录态", e);
+        }
+        try { localStorage.clear(); sessionStorage.clear(); } catch (e) { /* 忽略存储异常 */ }
+        window.location.replace("/account/login/");
+    }
+
+    // ================= 注销账号 =================
+    async function deleteStep(path, label, results) {
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+                method: "DELETE",
+                headers: { ...AUTH_HEADERS, "Prefer": "return=minimal" }
+            });
+            results.push({ label, ok: res.ok, detail: res.ok ? "" : `HTTP ${res.status}` });
+        } catch (e) {
+            results.push({ label, ok: false, detail: e.message || "网络错误" });
+        }
+    }
+
+    async function patchProfile(body) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(myUserId)}`, {
+            method: "PATCH",
+            headers: { ...AUTH_HEADERS, "Content-Type": "application/json", "Prefer": "return=minimal" },
+            body: JSON.stringify(body)
+        });
+        return res;
+    }
+
+    async function deleteAccount() {
+        if (!myUserId) { alert("请先登录后再注销账号。"); return; }
+        if (!confirm("注销后将永久删除您在 hg 发布的帖子、投票、评论、关注关系和通知，且无法恢复。确定继续吗？")) return;
+        const typed = prompt('为了确认，请输入"注销"两个字（不含引号）：');
+        if (typed === null) return;
+        if (typed.trim() !== "注销") { alert("输入不正确，已取消注销。"); return; }
+
+        const buttons = document.querySelectorAll(".js-delete-account");
+        buttons.forEach(b => { b.disabled = true; b.textContent = "注销中..."; });
+
+        const uid = encodeURIComponent(myUserId);
+        const results = [];
+
+        await deleteStep(`posts?author_id=eq.${uid}`, "帖子", results);
+        await deleteStep(`votes?user_id=eq.${uid}`, "投票", results);
+        await deleteStep(`comments?user_id=eq.${uid}`, "评论", results);
+        await deleteStep(`follows?follower_id=eq.${uid}`, "关注（我关注的）", results);
+        await deleteStep(`follows?followee_id=eq.${uid}`, "关注（关注我的）", results);
+        await deleteStep(`notifications?user_id=eq.${uid}`, "通知", results);
+
+        // 资料：先只改用户名；成功后再单独尝试清空头像，避免列不存在导致整体失败
+        try {
+            const res = await patchProfile({ username: "已注销用户" });
+            results.push({ label: "个人资料", ok: res.ok, detail: res.ok ? "" : `HTTP ${res.status}` });
+            if (res.ok) {
+                try {
+                    const avatarRes = await patchProfile({ avatar_url: null });
+                    results.push({ label: "头像清理", ok: avatarRes.ok, detail: avatarRes.ok ? "" : `HTTP ${avatarRes.status}` });
+                } catch (e) {
+                    results.push({ label: "头像清理", ok: false, detail: e.message || "网络错误" });
+                }
+            }
+        } catch (e) {
+            results.push({ label: "个人资料", ok: false, detail: e.message || "网络错误" });
+        }
+
+        try {
+            if (db && db.auth && db.auth.signOut) await db.auth.signOut({ scope: "global" });
+        } catch (e) {
+            console.warn("注销后退出登录失败", e);
+        }
+        try { localStorage.clear(); sessionStorage.clear(); } catch (e) { /* 忽略存储异常 */ }
+
+        const okList = results.filter(r => r.ok).map(r => r.label);
+        const failList = results.filter(r => !r.ok).map(r => `${r.label}（${r.detail}）`);
+        let summary = "账号处理完成。";
+        summary += "\n\n已清除：" + (okList.length ? okList.join("、") : "无");
+        if (failList.length) summary += "\n\n未能清除：" + failList.join("；");
+        summary += "\n\n受 publishable key 权限限制，认证系统中的账号记录可能仍然保留。如需彻底删除账号，请联系管理员。";
+        alert(summary);
+
+        window.location.replace("/account/login/");
+    }
+
+    document.querySelectorAll(".js-sign-out-all").forEach(btn => btn.addEventListener("click", signOutAllDevices));
+    document.querySelectorAll(".js-delete-account").forEach(btn => btn.addEventListener("click", deleteAccount));
 </script>
 </body>
 </html>

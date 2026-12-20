@@ -10,6 +10,7 @@
 </style>
 <title>个人信息 · hg 账号</title>
 <script src="/config.js"></script>
+<script src="/avatar-crop.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 /* 保持全站统一的 M3 主题变量 */
@@ -231,27 +232,37 @@ h1{font-size:28px;font-weight:500;margin:8px 0 24px;padding:0 8px}
         }
     }
 
-    // 头像：本地预览，保存时再上传
+    // 头像：先裁剪 + 压缩，再本地预览，保存时上传
     avatarBtn.addEventListener("click", () => avatarInput.click());
-    avatarInput.addEventListener("change", () => {
+    avatarInput.addEventListener("change", async () => {
         const file = avatarInput.files && avatarInput.files[0];
         if (!file) return;
+        // 基本校验（更严格的判断交给 AvatarCrop，含 20MB 上限）
         if (!file.type.startsWith("image/")) {
             showMsg("请选择图片文件。", "error");
             avatarInput.value = "";
             return;
         }
-        if (file.size > 5 * 1024 * 1024) {
-            showMsg("图片不能超过 5MB。", "error");
+        if (file.size > 20 * 1024 * 1024) {
+            showMsg("图片不能超过 20MB。", "error");
             avatarInput.value = "";
             return;
         }
-        pendingAvatarFile = file;
-        if (previewUrl) URL.revokeObjectURL(previewUrl);
-        previewUrl = URL.createObjectURL(file);
-        paintAvatar(previewUrl, initialOf(profile));
-        document.getElementById("avatarTip").textContent = "已选择新头像，点击「保存修改」后生效";
-        clearMsg();
+        try {
+            if (!window.AvatarCrop) throw new Error("头像裁剪模块加载失败，请刷新页面重试。");
+            const cropped = await AvatarCrop.open(file, { size: 512, quality: 0.85 });
+            avatarInput.value = "";
+            if (!cropped) return;   // 用户取消：保持原头像（及已选中的头像）不变
+            pendingAvatarFile = cropped;
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = URL.createObjectURL(cropped);
+            paintAvatar(previewUrl, initialOf(profile));
+            document.getElementById("avatarTip").textContent = "已选择新头像，点击「保存修改」后生效";
+            clearMsg();
+        } catch (e) {
+            avatarInput.value = "";
+            showMsg(e && e.message ? e.message : "头像处理失败，请重试。", "error");
+        }
     });
 
     function patchProfile(body) {

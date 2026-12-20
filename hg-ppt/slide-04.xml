@@ -1,0 +1,95 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [4][5] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>hg AI 助手：云端大模型，也能被你的项目调用</p>
+      </content>
+    </shape>
+
+    <!-- citation: [16] -->
+    <shape type="round-rect" topLeftX="56" topLeftY="176" width="190" height="84" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" textAlign="center" verticalAlign="middle">
+        <p>你的应用或聊天室</p>
+      </content>
+    </shape>
+    <line startX="246" startY="218" endX="276" endY="218">
+      <border color="rgb(168,199,250)" width="2"/>
+      <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+    </line>
+    <!-- citation: [5] -->
+    <shape type="round-rect" topLeftX="276" topLeftY="176" width="190" height="84" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" textAlign="center" verticalAlign="middle">
+        <p>Webhook 或 API</p>
+      </content>
+    </shape>
+    <line startX="466" startY="218" endX="496" endY="218">
+      <border color="rgb(168,199,250)" width="2"/>
+      <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+    </line>
+    <!-- citation: [4] -->
+    <shape type="round-rect" topLeftX="496" topLeftY="176" width="190" height="84" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" textAlign="center" verticalAlign="middle">
+        <p>Wasmer Edge</p>
+      </content>
+    </shape>
+    <line startX="686" startY="218" endX="716" endY="218">
+      <border color="rgb(168,199,250)" width="2"/>
+      <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+    </line>
+    <!-- citation: [4] -->
+    <shape type="round-rect" topLeftX="716" topLeftY="176" width="190" height="84" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(8,66,160)"/>
+      </fill>
+      <content textType="body" fontSize="18" bold="true" fontFamily="微软雅黑" color="rgb(211,227,253)" textAlign="center" verticalAlign="middle">
+        <p>云端大语言模型</p>
+      </content>
+    </shape>
+
+    <!-- citation: [5] -->
+    <shape type="round-rect" topLeftX="56" topLeftY="296" width="850" height="64" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+      <content textType="body" fontSize="18" fontFamily="Roboto Mono" color="rgb(168,199,250)" textAlign="center" verticalAlign="middle">
+        <p>POST https://hgai-61677.wasmer.app/webhook</p>
+      </content>
+    </shape>
+    <!-- citation: [4] -->
+    <shape type="text" topLeftX="56" topLeftY="388" width="850" height="90">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>内置能力：知识库问答、长短文本生成，由 Wasmer Edge 实时处理并返回结果。</p>
+        <!-- citation: [5] -->
+        <p>调用方式：在聊天室中通过 Webhook 或 API 直接调用 hg AI。</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [4] -->
+      <p>hg AI 助手是一个对话机器人，背后调用云端的大语言模型。</p>
+      <!-- citation: [4] -->
+      <p>它支持知识库问答和长短文本生成，请求由 Wasmer Edge 实时处理。</p>
+      <!-- citation: [5] -->
+      <p>其他项目也可以接入，在聊天室中通过 Webhook 或 API 直接调用。</p>
+      <!-- citation: [5] -->
+      <p>页面下方是开发者门户给出的接口地址。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,54 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- citation: [12] -->
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="796" topLeftY="318" width="104" height="104"/>
+    <shape type="text" topLeftX="64" topLeftY="104" width="300" height="30">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(168,199,250)" wrap="false">
+        <p>欢迎访问</p>
+      </content>
+    </shape>
+    <!-- citation: [1] -->
+    <shape type="text" topLeftX="60" topLeftY="140" width="620" height="96">
+      <content textType="title" fontSize="60" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>hg1.dpdns.org</p>
+      </content>
+    </shape>
+    <!-- citation: [1] -->
+    <shape type="text" topLeftX="64" topLeftY="248" width="600" height="40">
+      <content textType="body" fontSize="22" fontFamily="微软雅黑" color="rgb(206,210,216)" wrap="false">
+        <p>实时聊天 · 社区分享 · 复古游戏</p>
+      </content>
+    </shape>
+    <line startX="64" startY="318" endX="664" endY="318">
+      <border color="rgb(52,54,60)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="64" topLeftY="342" width="640" height="150">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <!-- citation: [10] -->
+        <p>开发者门户：developers.hg1.dpdns.org</p>
+        <!-- citation: [12] -->
+        <p>支援中心：support.hg1.dpdns.org</p>
+        <p>更新日志：hg1.dpdns.org/updates/</p>
+        <!-- citation: [11] -->
+        <p>Android 安装包：hg1.dpdns.org/hg_app.apk</p>
+        <!-- citation: [12] -->
+        <p>联系我们：info@hg1.dpdns.org</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [1] -->
+      <p>以上就是这个个人平台的主要功能，站点地址是 hg1.dpdns.org。</p>
+      <!-- citation: [10][12] -->
+      <p>想继续了解可以打开开发者门户、支援中心或更新日志。</p>
+      <!-- citation: [11][12] -->
+      <p>安卓安装包在首页下载，有问题可以发邮件联系。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,55 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [6] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>Community：异步发帖，点赞和楼中楼评论</p>
+      </content>
+    </shape>
+    <!-- citation: [6] -->
+    <img src="MrpdbJwrKowFx7xMWgNcGCcenpe" topLeftX="56" topLeftY="150" width="408" height="230">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+    <!-- citation: [6] -->
+    <shape type="text" topLeftX="504" topLeftY="142" width="416" height="96">
+      <content textType="body" fontSize="20" lineSpacing="multiple:2" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>不用同时在线的异步发帖与讨论系统，帖子数据存储在云端。</p>
+      </content>
+    </shape>
+    <!-- citation: [6] -->
+    <shape type="text" topLeftX="504" topLeftY="256" width="416" height="110">
+      <content textType="body" fontSize="18" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(243,244,246)">
+        <ul>
+          <li><p>发布长图文</p></li>
+          <li><p>点赞互动</p></li>
+          <li><p>楼中楼评论</p></li>
+        </ul>
+      </content>
+    </shape>
+    <!-- citation: [14] -->
+    <shape type="text" topLeftX="504" topLeftY="384" width="416" height="96">
+      <content textType="body" fontSize="16" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>页面设有“发新帖”和“发起投票”入口，板块分为全部、#闲聊、#求助、#分享，并可按标题、正文或作者搜索。</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [6] -->
+      <p>社区是一个异步的发帖讨论区，大家不用同时在线。</p>
+      <!-- citation: [6] -->
+      <p>帖子支持长图文，其他人可以点赞，也可以在楼中楼里接着评论。</p>
+      <!-- citation: [14] -->
+      <p>页面上可以直接发新帖或发起投票，内容按闲聊、求助、分享等板块划分。</p>
+      <!-- citation: [14] -->
+      <p>找不到帖子时，可以按标题、正文或作者搜索。</p>
+    </content>
+  </note>
+</slide>

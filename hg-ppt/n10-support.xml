@@ -1,0 +1,86 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [11] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>支援中心：七类文档加一个工单入口</p>
+      </content>
+    </shape>
+
+    <!-- citation: [11] -->
+    <shape type="round-rect" topLeftX="56" topLeftY="112" width="420" height="256" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Health/love-and-help.svg" topLeftX="78" topLeftY="130" width="24" height="24">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <!-- citation: [11] -->
+    <shape type="text" topLeftX="116" topLeftY="132" width="340" height="26">
+      <content textType="body" fontSize="17" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>帮助文档分七类</p>
+      </content>
+    </shape>
+    <!-- citation: [11] -->
+    <shape type="text" topLeftX="78" topLeftY="172" width="376" height="184">
+      <content textType="body" fontSize="15" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <ul>
+          <li><p>hg 账号</p></li>
+          <li><p>安全与 2FA</p></li>
+          <li><p>聊天室系统</p></li>
+          <li><p>网络与技术</p></li>
+          <li><p>社区规范</p></li>
+          <li><p>隐私政策</p></li>
+          <li><p>服务条款</p></li>
+        </ul>
+      </content>
+    </shape>
+
+    <!-- citation: [11] -->
+    <shape type="round-rect" topLeftX="56" topLeftY="388" width="420" height="132" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <icon iconType="iconpark/Communicate/comment.svg" topLeftX="78" topLeftY="406" width="24" height="24">
+      <fill>
+        <fillColor color="rgba(168,199,250,1)"/>
+      </fill>
+    </icon>
+    <!-- citation: [11] -->
+    <shape type="text" topLeftX="116" topLeftY="408" width="340" height="26">
+      <content textType="body" fontSize="17" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>查不到就提工单</p>
+      </content>
+    </shape>
+    <!-- citation: [11] -->
+    <shape type="text" topLeftX="78" topLeftY="446" width="376" height="60">
+      <content textType="body" fontSize="15" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(206,210,216)">
+        <p>站点内可直接提交工单，也可以发邮件到 info@hg1.dpdns.org。</p>
+      </content>
+    </shape>
+
+    <!-- citation: [11] -->
+    <img src="WPdqbi0RHoDNrgxAZ6gcmpXcnXe" topLeftX="520" topLeftY="80" width="340" height="442">
+      <crop type="rect" presetHandlers="16"/>
+      <border color="rgb(52,54,60)" width="1"/>
+    </img>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [11] -->
+      <p>支援中心挂在 support 子域名上，是一个独立的帮助站点。</p>
+      <p>文档分了七类：账号、安全与 2FA、聊天室、网络与技术、社区规范、隐私政策、服务条款。</p>
+      <p>文档解决不了的问题，可以从这里提交工单，或者直接发邮件到 info@hg1.dpdns.org。</p>
+    </content>
+  </note>
+</slide>

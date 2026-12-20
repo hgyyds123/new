@@ -1,0 +1,193 @@
+<slide>
+  <style>
+    <fill>
+      <fillColor color="rgb(19,19,20)"/>
+    </fill>
+  </style>
+  <data>
+    <img src="Sitgbnj6soa0u2xrM6ecBSDsnPc" topLeftX="864" topLeftY="28" width="44" height="44"/>
+    <!-- citation: [4][21] -->
+    <shape type="text" topLeftX="56" topLeftY="44" width="780" height="48">
+      <content textType="title" fontSize="30" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>hg AI：三个月换了四次模型，还长出了眼睛</p>
+      </content>
+    </shape>
+
+    <!-- citation: [16] -->
+    <shape type="round-rect" topLeftX="56" topLeftY="112" width="190" height="64" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+      <content textType="body" fontSize="16" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" textAlign="center" verticalAlign="middle">
+        <p>聊天室或你的应用</p>
+      </content>
+    </shape>
+    <line startX="246" startY="144" endX="276" endY="144">
+      <border color="rgb(168,199,250)" width="2"/>
+      <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+    </line>
+    <!-- citation: [5] -->
+    <shape type="round-rect" topLeftX="276" topLeftY="112" width="190" height="64" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+      <content textType="body" fontSize="16" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" textAlign="center" verticalAlign="middle">
+        <p>Webhook 或 API</p>
+      </content>
+    </shape>
+    <line startX="466" startY="144" endX="496" endY="144">
+      <border color="rgb(168,199,250)" width="2"/>
+      <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+    </line>
+    <!-- citation: [4] -->
+    <shape type="round-rect" topLeftX="496" topLeftY="112" width="190" height="64" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+      <content textType="body" fontSize="16" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" textAlign="center" verticalAlign="middle">
+        <p>Wasmer Edge</p>
+      </content>
+    </shape>
+    <line startX="686" startY="144" endX="716" endY="144">
+      <border color="rgb(168,199,250)" width="2"/>
+      <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+    </line>
+    <!-- citation: [4] -->
+    <shape type="round-rect" topLeftX="716" topLeftY="112" width="190" height="64" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(8,66,160)"/>
+      </fill>
+      <content textType="body" fontSize="16" bold="true" fontFamily="微软雅黑" color="rgb(211,227,253)" textAlign="center" verticalAlign="middle">
+        <p>云端大语言模型</p>
+      </content>
+    </shape>
+
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="56" topLeftY="200" width="400" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(168,199,250)" wrap="false">
+        <p>模型迭代（按更新日志）</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="56" topLeftY="234" width="204" height="150" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="72" topLeftY="250" width="176" height="24">
+      <content textType="body" fontSize="14" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>2026-09-22</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="72" topLeftY="280" width="176" height="28">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>qwen2.5-0.5b</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="72" topLeftY="318" width="176" height="56">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>首次接入公共聊天室，输入 hi hg 召唤</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="276" topLeftY="234" width="204" height="150" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="292" topLeftY="250" width="176" height="24">
+      <content textType="body" fontSize="14" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>2026-09-23</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="292" topLeftY="280" width="176" height="28">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>qwen2.5-7b</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="292" topLeftY="318" width="176" height="56">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>性能提升约 14 倍，新增状态提示</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="496" topLeftY="234" width="204" height="150" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(30,31,32)"/>
+      </fill>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="512" topLeftY="250" width="176" height="24">
+      <content textType="body" fontSize="14" fontFamily="微软雅黑" color="rgb(166,171,179)" wrap="false">
+        <p>2026-09-24</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="512" topLeftY="280" width="176" height="28">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>GPT-5.4 Nano</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="512" topLeftY="318" width="176" height="56">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(166,171,179)">
+        <p>回答速度提升约 10 倍</p>
+      </content>
+    </shape>
+
+    <shape type="round-rect" topLeftX="716" topLeftY="234" width="204" height="150" presetHandlers="16">
+      <fill>
+        <fillColor color="rgb(8,66,160)"/>
+      </fill>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="732" topLeftY="250" width="176" height="24">
+      <content textType="body" fontSize="14" fontFamily="微软雅黑" color="rgb(211,227,253)" wrap="false">
+        <p>2026-10-03</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="732" topLeftY="280" width="176" height="28">
+      <content textType="body" fontSize="20" bold="true" fontFamily="微软雅黑" color="rgb(243,244,246)" wrap="false">
+        <p>zimage</p>
+      </content>
+    </shape>
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="732" topLeftY="318" width="176" height="56">
+      <content textType="body" fontSize="14" lineSpacing="multiple:1.5" verticalAlign="top" fontFamily="微软雅黑" color="rgb(203,215,236)">
+        <p>新增多模态模型，唤醒词扩到四个</p>
+      </content>
+    </shape>
+
+    <!-- citation: [21] -->
+    <shape type="text" topLeftX="56" topLeftY="406" width="850" height="26">
+      <content textType="body" fontSize="16" fontFamily="微软雅黑" color="rgb(206,210,216)" wrap="false">
+        <p>唤醒词：hi hg / hello hg / hi mj / hello mj，后面接你想说的话即可</p>
+      </content>
+    </shape>
+    <!-- citation: [5] -->
+    <shape type="text" topLeftX="56" topLeftY="440" width="850" height="26">
+      <content textType="body" fontSize="16" fontFamily="Roboto Mono" color="rgb(168,199,250)" wrap="false">
+        <p>POST https://hgai-61677.wasmer.app/webhook</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <!-- citation: [4] -->
+      <p>hg AI 是从聊天室里长出来的：消息先到 Webhook 接口，由 Wasmer Edge 转发给云端模型。</p>
+      <!-- citation: [21] -->
+      <p>模型一共换了四轮，从 0.5b 的小模型一路换到 GPT-5.4 Nano，再到能生成图片的多模态 zimage。</p>
+      <!-- citation: [21] -->
+      <p>每次升级，更新日志都记下了提升幅度和唤醒词的变化。</p>
+      <!-- citation: [5] -->
+      <p>现在这些能力也能被别人的项目调用，接口地址就写在页面下方。</p>
+    </content>
+  </note>
+</slide>
