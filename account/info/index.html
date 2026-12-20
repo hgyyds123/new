@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/material-symbols.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: 'Material Symbols Outlined'; font-style: normal; font-weight: 400; font-display: block; src: url('/material-symbols.woff2') format('woff2'); }
+  .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; }
+</style>
+<title>个人信息 · hg 账号</title>
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+/* 保持全站统一的 M3 主题变量 */
+:root { --bg: #fff; --fg: #1f1f1f; --muted: #444746; --hover: #f0f4f9; --line: #dadce0; --blue: #0b57d0; --active: #c2e7ff; --onactive: #001d35; --card: #f0f4f9; --error: #b3261e; --success: #006c35; }
+@media(prefers-color-scheme: dark) { :root { --bg: #1f1f1f; --fg: #e3e3e3; --muted: #c4c7c5; --hover: #383838; --line: #444; --blue: #a8c7fa; --active: #0842a0; --onactive: #d3e3fd; --card: #2c2c2c; --error: #f2b8b5; --success: #80da88; } }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Google Sans",Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;height:72px;width:100%;}
+.logo{display:flex;align-items:center;font-size:24px;font-weight:400;gap:8px}
+.icons{display:flex;align-items:center;gap:16px}
+.icons button{border:0;background:none;padding:8px;border-radius:50%;cursor:pointer;color:var(--fg);display:flex;transition: background 0.2s;}
+.icons button:hover{background:var(--hover)}
+.icons .avatar-small{width:32px;height:32px;border-radius:50%;background:var(--active);color:var(--onactive);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:16px;overflow:hidden}
+.icons .avatar-small img{width:100%;height:100%;object-fit:cover}
+
+main{display:flex;width:100%;flex:1;}
+nav{width: 280px;flex-shrink: 0;padding: 16px 12px 24px 24px;display: flex;flex-direction: column;}
+nav ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;}
+nav a{display:flex;align-items:center;gap:16px;padding:8px 16px 8px 8px;border-radius:100px;font-size:14px;font-weight:500;color:var(--muted);transition: background .2s, color .2s;}
+nav a:hover{background:var(--hover);color:var(--fg);}
+nav a[aria-current="page"]{background:var(--active);color:var(--onactive);}
+nav .icon-wrap{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;}
+nav .icon-wrap span{font-size:20px;}
+
+.content{flex:1;display:flex;flex-direction:column;padding:24px 40px 80px 40px;max-width: 900px;margin: 0 auto;}
+h1{font-size:28px;font-weight:500;margin:8px 0 24px;padding:0 8px}
+
+.form-card { background: var(--card); border-radius: 24px; padding: 32px; max-width: 520px; margin: 0 auto; width: 100%; }
+.profile-head { display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:28px; }
+.avatar-lg { width:96px;height:96px;border-radius:50%;background:var(--active);color:var(--onactive);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:500;overflow:hidden;cursor:pointer;border:0;padding:0;position:relative; }
+.avatar-lg img { width:100%;height:100%;object-fit:cover; }
+.avatar-lg:focus-visible { outline:3px solid var(--blue);outline-offset:2px; }
+.avatar-tip { font-size:12px;color:var(--muted); }
+.badge-admin { display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 10px;border-radius:100px;background:var(--active);color:var(--onactive); }
+.badge-admin span { font-size:14px; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.form-group input, .form-group textarea {
+    width: 100%; padding: 16px; font-size: 16px; color: var(--fg); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 12px; outline: none; transition: border-color 0.2s; font-family: inherit;
+}
+.form-group textarea { resize: vertical; min-height: 96px; font-size: 15px; line-height: 1.6; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--blue); border-width: 2px; padding: 15px; }
+.form-group input:disabled { color: var(--muted); background: transparent; }
+
+.readonly-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px; }
+.readonly-row:last-child { border-bottom:0;margin-bottom:8px; }
+.readonly-row .label { color: var(--muted); flex-shrink:0; }
+.readonly-row .value { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12px; word-break:break-all; text-align:right; }
+.mini-btn { border:1px solid var(--line);background:none;color:var(--blue);border-radius:100px;padding:4px 12px;font-size:12px;cursor:pointer;flex-shrink:0;font-family:inherit; }
+.mini-btn:hover { background: var(--hover); }
+
+.alert { padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 24px; display: none; line-height:1.5; }
+.alert.error { background: #fce8e6; color: var(--error); display: block; }
+.alert.success { background: #e6f4ea; color: var(--success); display: block; }
+.alert.info { background: var(--hover); color: var(--fg); display: block; }
+@media(prefers-color-scheme: dark) { .alert.error { background: #4d1a1a; } .alert.success { background: #00391a; } }
+
+.btn { width: 100%; padding: 16px; border-radius: 100px; font-size: 16px; font-weight: 500; color: var(--onactive); background: var(--active); border: none; cursor: pointer; transition: opacity 0.2s; font-family:inherit; }
+.btn:hover { opacity: 0.8; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.card-foot { margin-top:16px;text-align:center;font-size:13px; }
+.card-foot a { color: var(--blue); }
+
+@media(max-width: 900px) {
+  main{padding:0}
+  nav{display:none}
+  header{padding:16px}
+  .content{padding:16px}
+  h1 { padding: 0 16px; }
+  .form-card { padding: 24px; border-radius: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="/account/" style="display:flex;padding:8px;border-radius:50%" aria-label="返回">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <span>个人信息</span>
+  </div>
+  <div class="icons">
+    <button aria-label="帮助" onclick="window.open('https://support.hg1.dpdns.org', '_blank')"><span class="material-symbols-outlined">help</span></button>
+    <div class="avatar-small" id="topAvatar">...</div>
+  </div>
+</header>
+
+<main>
+  <nav>
+    <ul>
+      <li><a href="/account/"><div class="icon-wrap" style="background:#e8f0fe;color:#1a73e8"><span class="material-symbols-outlined">home</span></div>首页</a></li>
+      <li><a href="/account/info/" aria-current="page"><div class="icon-wrap" style="background:#e6f4ea;color:#188038"><span class="material-symbols-outlined">badge</span></div>个人信息</a></li>
+      <li><a href="/account/security/"><div class="icon-wrap" style="background:#e8f0fe;color:#1a73e8"><span class="material-symbols-outlined">security</span></div>安全性与登录</a></li>
+      <li><a href="/account/password/"><div class="icon-wrap" style="background:#e8f0fe;color:#1a73e8"><span class="material-symbols-outlined">password</span></div>hg 密码</a></li>
+      <li><a href="/account/privacy/"><div class="icon-wrap" style="background:#fce8e6;color:#d93025"><span class="material-symbols-outlined">shield</span></div>数据和隐私设置</a></li>
+      <li><a href="/account/share/"><div class="icon-wrap" style="background:#fce8e6;color:#d93025"><span class="material-symbols-outlined">group</span></div>用户和分享</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <h1>个人信息</h1>
+
+    <div class="form-card">
+      <div class="alert" id="msgBox"></div>
+
+      <div class="profile-head">
+        <button class="avatar-lg" id="avatarBtn" type="button" aria-label="更换头像">?</button>
+        <div class="avatar-tip" id="avatarTip">点击头像可选择新图片</div>
+        <div class="badge-admin" id="adminBadge" style="display:none;"><span class="material-symbols-outlined">verified</span>管理员</div>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+      </div>
+
+      <div class="form-group">
+        <label for="nameInput">显示名称</label>
+        <input type="text" id="nameInput" maxlength="24" placeholder="输入你的昵称" autocomplete="nickname">
+      </div>
+
+      <div class="form-group">
+        <label for="bioInput">个人简介</label>
+        <textarea id="bioInput" maxlength="200" placeholder="介绍一下自己（最多 200 字）"></textarea>
+      </div>
+
+      <div class="readonly-row">
+        <span class="label">用户 ID</span>
+        <span class="value" id="profileId">...</span>
+        <button class="mini-btn" id="copyIdBtn" type="button">复制</button>
+      </div>
+
+      <div class="readonly-row">
+        <span class="label">hg 邮箱</span>
+        <span class="value" id="profileEmail">...</span>
+      </div>
+
+      <button class="btn" id="saveBtn" type="button">保存修改</button>
+
+      <div class="card-foot">
+        <a href="/user/?id=" id="publicLink">查看我的公开主页 →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+    const SUPABASE_URL = CONFIG.SUPABASE_URL;
+    const SUPABASE_KEY = CONFIG.SUPABASE_KEY;
+    const { createClient } = supabase;
+    const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const myUserId = localStorage.getItem("hg_user_id") || sessionStorage.getItem("hg_user_id");
+    if (!myUserId) {
+        window.location.replace(`/account/login/?redirect=${encodeURIComponent(location.pathname)}`);
+    }
+
+    const AUTH_HEADERS = { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` };
+    const msgBox = document.getElementById("msgBox");
+    const saveBtn = document.getElementById("saveBtn");
+    const avatarBtn = document.getElementById("avatarBtn");
+    const avatarInput = document.getElementById("avatarInput");
+    const nameInput = document.getElementById("nameInput");
+    const bioInput = document.getElementById("bioInput");
+
+    let profile = null;
+    let pendingAvatarFile = null;
+    let previewUrl = "";
+
+    function esc(str) {
+        return String(str == null ? "" : str)
+            .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    }
+
+    function showMsg(text, type) {
+        msgBox.textContent = text;
+        msgBox.className = `alert ${type}`;
+    }
+    function clearMsg() { msgBox.className = "alert"; msgBox.textContent = ""; }
+
+    function initialOf(p) {
+        const n = (p && p.username) ? p.username : "U";
+        return n.charAt(0).toUpperCase();
+    }
+
+    function paintAvatar(url, fallbackText) {
+        if (url) {
+            avatarBtn.innerHTML = `<img src="${esc(url)}" alt="">`;
+        } else {
+            avatarBtn.textContent = fallbackText || "U";
+        }
+    }
+
+    function render() {
+        if (!profile) return;
+        nameInput.value = profile.username || "";
+        bioInput.value = profile.bio || "";
+        document.getElementById("profileId").textContent = profile.id;
+        document.getElementById("profileEmail").textContent = `${profile.username || "user"}@hgt.l.cd`;
+        document.getElementById("publicLink").href = `/user/?id=${encodeURIComponent(profile.id)}`;
+        document.getElementById("adminBadge").style.display = profile.is_admin ? "inline-flex" : "none";
+        paintAvatar(profile.avatar_url, initialOf(profile));
+        document.getElementById("topAvatar").textContent = initialOf(profile);
+    }
+
+    async function load() {
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}&select=*`, { headers: AUTH_HEADERS });
+            const data = await res.json();
+            if (!Array.isArray(data) || data.length === 0) {
+                showMsg("找不到你的资料记录，请重新登录后再试。", "error");
+                return;
+            }
+            profile = data[0];
+            render();
+        } catch (e) {
+            showMsg(`加载资料失败：${e.message}`, "error");
+        }
+    }
+
+    // 头像：本地预览，保存时再上传
+    avatarBtn.addEventListener("click", () => avatarInput.click());
+    avatarInput.addEventListener("change", () => {
+        const file = avatarInput.files && avatarInput.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+            showMsg("请选择图片文件。", "error");
+            avatarInput.value = "";
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            showMsg("图片不能超过 5MB。", "error");
+            avatarInput.value = "";
+            return;
+        }
+        pendingAvatarFile = file;
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(file);
+        paintAvatar(previewUrl, initialOf(profile));
+        document.getElementById("avatarTip").textContent = "已选择新头像，点击「保存修改」后生效";
+        clearMsg();
+    });
+
+    function patchProfile(body) {
+        return fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${myUserId}`, {
+            method: "PATCH",
+            headers: {
+                ...AUTH_HEADERS,
+                "Content-Type": "application/json",
+                "Prefer": "return=representation"
+            },
+            body: JSON.stringify(body)
+        });
+    }
+
+    saveBtn.addEventListener("click", async () => {
+        if (!profile) return;
+        const newName = nameInput.value.trim();
+        const newBio = bioInput.value.trim();
+        if (!newName) { showMsg("昵称不能为空。", "error"); return; }
+
+        const body = { username: newName };
+        const bioChanged = newBio !== (profile.bio || "");
+        if (bioChanged) body.bio = newBio;
+
+        clearMsg();
+        saveBtn.disabled = true;
+        saveBtn.textContent = "保存中...";
+        try {
+            // 1. 头像上传（如有新图片）
+            if (pendingAvatarFile) {
+                const fileName = `avatars/${myUserId}/${Date.now()}_${pendingAvatarFile.name}`;
+                const { error } = await db.storage.from("community").upload(fileName, pendingAvatarFile, { upsert: true });
+                if (error) throw new Error("头像上传失败：" + error.message);
+                body.avatar_url = `${SUPABASE_URL}/storage/v1/object/public/community/${fileName}`;
+            }
+
+            // 2. 写入资料
+            let res = await patchProfile(body);
+
+            // profiles 表若还没有 bio 列，降级为只保存其余字段
+            if (!res.ok && body.bio !== undefined) {
+                let err = null;
+                try { err = await res.json(); } catch (e) { err = null; }
+                if (err && err.code === "PGRST204" && String(err.message || "").includes("bio")) {
+                    delete body.bio;
+                    res = await patchProfile(body);
+                    if (res.ok) {
+                        pendingAvatarFile = null;
+                        document.getElementById("avatarTip").textContent = "点击头像可选择新图片";
+                        await load();
+                        showMsg("昵称和头像已保存。简介暂未启用：需要在 Supabase 执行 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS bio text;", "info");
+                        return;
+                    }
+                }
+            }
+
+            if (!res.ok) {
+                const raw = await res.text().catch(() => "");
+                console.error("PATCH profiles failed", res.status, raw);
+                throw new Error(`保存失败 HTTP ${res.status} ${raw.slice(0, 200)}`);
+            }
+
+            // 3. 成功后同步本地缓存与界面
+            localStorage.setItem("hg_username", newName);
+            sessionStorage.setItem("hg_username", newName);
+            pendingAvatarFile = null;
+            avatarInput.value = "";
+            document.getElementById("avatarTip").textContent = "点击头像可选择新图片";
+            await load();
+            showMsg("已保存。", "success");
+        } catch (e) {
+            console.error(e);
+            showMsg(e.message || "保存失败", "error");
+            if (profile) paintAvatar(profile.avatar_url, initialOf(profile));
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "保存修改";
+        }
+    });
+
+    document.getElementById("copyIdBtn").addEventListener("click", async () => {
+        const text = document.getElementById("profileId").textContent;
+        try {
+            await navigator.clipboard.writeText(text);
+            showMsg("用户 ID 已复制。", "success");
+        } catch (e) {
+            showMsg(`复制失败，请手动选择：${text}`, "info");
+        }
+    });
+
+    load();
+</script>
+</body>
+</html>
