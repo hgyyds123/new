@@ -1,12 +1,14 @@
 {
-  "version": "1.0.1",
-  "buildNumber": 1,
-  "releaseDate": "2026-11-23",
+  "version": "1.1.0",
+  "buildNumber": 2,
+  "releaseDate": "2026-11-28",
   "minSupported": "1.0.0",
   "downloadUrl": "",
   "changelog": {
-    "1.0.1": [
-      "bug fixed"
+    "1.1.0": [
+      "新增文件上传功能（支持 exe, sb3, swf 等任意类型）",
+      "合并图片/文件上传为一个按钮",
+      "SB3 文件已从 .png 重命名为 .sb3"
     ]
   }
 }
